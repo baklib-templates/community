@@ -128,6 +128,25 @@
       "me_name": "Meine Community",
       "post_pinned_label": "Anpinnen",
       "post_pinned_info": "Angepinnte Beiträge erscheinen oben in der Startlisten. Nur im Desk setzbar; Nutzer können sich nicht selbst anpinnen."
+    },
+    "weixin_share": {
+      "title": "WeChat-Konfiguration",
+      "weixin_app_id": {
+        "label": "Entwickler-ID (AppID)",
+        "info": "<a href='https://mp.weixin.qq.com/cgi-bin/frame'>WeChat-Konto / Einstellungen & Entwicklung / Entwicklungsschnittstelle</a>"
+      },
+      "weixin_app_secret": {
+        "label": "Entwicklerschlüssel (AppSecret)",
+        "info": "Erhältlich unter <a href='https://mp.weixin.qq.com/cgi-bin/frame'>WeChat Official Account / Einstellungen & Entwicklung / Entwicklungsschnittstellen</a>"
+      },
+      "weixin_enabled": {
+        "label": "WeChat-Sharing aktivieren?",
+        "info": "Stellt die Möglichkeit bereit, Seiten in WeChat zu teilen.</br>Bitte tragen Sie die IP-Whitelist (ip: ${service_ip}) im WeChat-Konto ein. Änderungen können verzögert wirksam werden.</br>Prüfen Sie die Sharing-Berechtigung im WeChat-Konto / Einstellungen & Entwicklung / Entwicklungsschnittstelle: <a href='https://mp.weixin.qq.com/cgi-bin/frame'>Webdienst / Sharing-Schnittstelle</a>."
+      },
+      "weixin_debug": {
+        "label": "Debug-Hinweise aktivieren?",
+        "info": "Bitte nur während der Konfigurationsphase aktivieren; bei aktivierter Debug-Anzeige werden Konfigurationsfehler beim Aufruf der Seite gemeldet."
+      }
     }
   },
   "lucide_icons": {

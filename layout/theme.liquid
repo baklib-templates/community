@@ -15,6 +15,8 @@
 
   {{ 'baklib/shared/editor.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
   {{ 'baklib/shared/editor.js' | asset_url | script_tag: defer: true, data-turbo-track: 'reload' }}
+  {{ 'baklib/shared/main.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
+  {{ 'baklib/shared/main.js' | asset_url | script_tag: data-turbo-track: 'reload' }}
   {{ 'javascripts/main.js' | asset_url | script_tag: defer: true, data-turbo-track: 'reload' }}
   <!-- Tailwind -->
   {{ 'css/main.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
@@ -26,6 +28,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
     }
   </style>
+  {% weixin_share_tag app_id: site.settings.weixin_app_id, app_secret: site.settings.weixin_app_secret, debug: site.settings.weixin_debug, enabled: site.settings.weixin_enabled %}
 </head>
 
 <body

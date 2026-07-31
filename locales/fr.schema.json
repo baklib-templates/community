@@ -128,6 +128,25 @@
       "me_name": "Ma communauté",
       "post_pinned_label": "Épingler",
       "post_pinned_info": "Les publications épinglées apparaissent en tête de la liste d’accueil. Réservé au Desk ; les utilisateurs ne peuvent pas s’épingler eux-mêmes."
+    },
+    "weixin_share": {
+      "title": "Configuration WeChat",
+      "weixin_app_id": {
+        "label": "ID développeur (AppID)",
+        "info": "<a href='https://mp.weixin.qq.com/cgi-bin/frame'>Compte officiel WeChat / Paramètres & développement / Gestion des interfaces</a>"
+      },
+      "weixin_app_secret": {
+        "label": "Mot de passe développeur (AppSecret)",
+        "info": "Obtenir sur <a href='https://mp.weixin.qq.com/cgi-bin/frame'>Compte officiel WeChat / Paramètres et développement / Gestion des interfaces</a>"
+      },
+      "weixin_enabled": {
+        "label": "Activer le partage WeChat ?",
+        "info": "Permet de partager les pages du site sur WeChat.</br>Veuillez configurer la liste blanche d’IP (ip: ${service_ip}) dans le compte WeChat. Un délai de prise d’effet peut s’appliquer.</br>Vérifiez l’autorisation de partage WeChat dans Compte officiel / Paramètres & développement / Gestion des interfaces : <a href='https://mp.weixin.qq.com/cgi-bin/frame'>Service web / Interface de partage</a>."
+      },
+      "weixin_debug": {
+        "label": "Activer les invites de debug ?",
+        "info": "À activer uniquement pendant la configuration ; en cas d’activation, des messages d’erreur seront affichés si le partage WeChat n’est pas correctement configuré."
+      }
     }
   },
   "lucide_icons": {

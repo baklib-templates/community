@@ -391,5 +391,36 @@
         "default": "activity\nalert-circle\napp-window\narchive\nbarcode\nbell\nbook-open\nbot\nbox\nbrain-circuit\nbuilding\nbuilding-2\ncalendar\nchart-bar\nchart-line\nchart-pie\ncheck\ncircle-check\ncircle-x\nclock\ncloud\ncloud-download\ncloud-upload\ncode\ncontainer\ncopy\ncpu\ncredit-card\ndatabase\ndownload\nedit\nexternal-link\neye\nfile-text\nfilter\nfingerprint\nfolder\nfolder-open\ngauge\ngift\nglobe\nhard-drive\nheadphones\nheart\nhelp-circle\nhome\ninfo\nkey\nlanguages\nlayers\nlayout-grid\nlife-buoy\nlink\nlist\nlock\nmail\nmap\nmap-pin\nmenu\nmessage-square\nmonitor\nnavigation\nnetwork\npackage\npackage-check\npackage-x\npencil\nphone\nplane\nplus\nreceipt\nrefresh-cw\nroute\nsearch\nserver\nsettings\nshare-2\nshield\nshield-check\nship\nshopping-cart\nsparkles\nstar\nstore\ntag\nterminal\ntrending-up\ntriangle-alert\ntruck\nupload\nuser\nuser-cog\nusers\nwallet\nwarehouse\nwebhook\nwifi\nworkflow\nx\nzap"
       }
     ]
+  },
+  {
+    "name": "t:settings_schema.weixin_share.title",
+    "settings": [
+      {
+        "id": "weixin_app_id",
+        "type": "text",
+        "label": "t:settings_schema.weixin_share.weixin_app_id.label",
+        "info": "t:settings_schema.weixin_share.weixin_app_id.info"
+      },
+      {
+        "id": "weixin_app_secret",
+        "type": "text",
+        "label": "t:settings_schema.weixin_share.weixin_app_secret.label",
+        "info": "t:settings_schema.weixin_share.weixin_app_secret.info"
+      },
+      {
+        "id": "weixin_enabled",
+        "type": "checkbox",
+        "label": "t:settings_schema.weixin_share.weixin_enabled.label",
+        "default": false,
+        "info": "t:settings_schema.weixin_share.weixin_enabled.info"
+      },
+      {
+        "id": "weixin_debug",
+        "type": "checkbox",
+        "label": "t:settings_schema.weixin_share.weixin_debug.label",
+        "default": false,
+        "info": "t:settings_schema.weixin_share.weixin_debug.info"
+      }
+    ]
   }
 ]
