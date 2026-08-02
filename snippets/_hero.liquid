@@ -7,9 +7,10 @@
 {% comment %}
   Hero layout mirrors Cruip Community:
   - hero_image_url: full-bleed background
-  - hero_cta_image_url: side graphic to the right of title/description
+  - hero_cta_image_url: side graphic to the right of title/description (desktop only)
+  Mobile uses the same landscape ratio as desktop (~3:1) so the banner stays short.
 {% endcomment %}
-<section class="relative overflow-hidden isolate min-h-[12rem] md:min-h-[16rem]">
+<section class="community-hero relative isolate w-full overflow-hidden">
     {% if hero_image_url != blank %}
         <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
             <img
@@ -17,7 +18,7 @@
                 alt=""
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 width="1920"
-                height="800"
+                height="640"
                 loading="eager"
                 decoding="async"
             >
@@ -26,20 +27,20 @@
         <div class="absolute inset-0 bg-opacity-50 pointer-events-none -z-10" aria-hidden="true" style="background: {{ page.settings.bg_color }};"></div>
     {% endif %}
 
-    <div class="relative z-10 max-w-7xl px-4 mx-auto sm:px-6">
-        <div class="pb-10 pt-12 md:pt-16 md:pb-14">
-            <div class="relative flex flex-col max-w-xl mx-auto text-center md:max-w-none md:text-left md:flex-row">
-                <div class="md:w-[48rem]">
+    <div class="relative z-10 flex h-full items-center">
+        <div class="w-full max-w-7xl px-4 mx-auto sm:px-6">
+            <div class="relative flex flex-col max-w-xl mx-auto text-center md:max-w-none md:text-left md:flex-row py-3 md:py-6">
+                <div class="md:w-[48rem] min-w-0">
                     <div class="md:pr-32">
-                        <h1 class="h2 tracking-tight text-base-content mb-4"{% if page.settings.text_color != blank %} style="color: {{ page.settings.text_color }};"{% endif %}>{{ page.settings.slogan | default: site.settings.slogan | default: default_slogan }}</h1>
-                        <p class="text-base md:text-lg text-base-content/60 leading-relaxed"{% if page.settings.text_color != blank %} style="color: {{ page.settings.text_color }};"{% endif %}>{{ page.settings.description | default: default_description }}</p>
+                        <h1 class="text-xl leading-snug sm:text-2xl md:h2 tracking-tight text-base-content mb-1.5 md:mb-3"{% if page.settings.text_color != blank %} style="color: {{ page.settings.text_color }};"{% endif %}>{{ page.settings.slogan | default: site.settings.slogan | default: default_slogan }}</h1>
+                        <p class="text-xs sm:text-sm md:text-lg text-base-content/60 leading-snug md:leading-relaxed line-clamp-2 md:line-clamp-none"{% if page.settings.text_color != blank %} style="color: {{ page.settings.text_color }};"{% endif %}>{{ page.settings.description | default: default_description }}</p>
                     </div>
 
                     {% if hero_cta_image_url != blank %}
-                        <div class="max-w-sm mx-auto md:max-w-none md:absolute md:left-[42rem] lg:left-[48rem] mt-10 md:mt-0 md:top-1/2 md:-translate-y-1/2">
+                        <div class="hidden md:block max-w-sm mx-auto md:max-w-none md:absolute md:left-[42rem] lg:left-[48rem] md:top-1/2 md:-translate-y-1/2">
                             <img
                                 src="{{ hero_cta_image_url }}"
-                                class="mx-auto block h-auto w-auto max-w-full max-h-64 object-contain"
+                                class="mx-auto block h-auto w-auto max-w-full max-h-56 object-contain"
                                 alt=""
                                 loading="eager"
                                 decoding="async"

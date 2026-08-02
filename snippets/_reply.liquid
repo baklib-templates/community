@@ -52,7 +52,7 @@
     </div>
 
     <div class="reply-body min-w-0 flex-1">
-      <div class="flex items-center gap-1.5 text-xs min-w-0 mb-1">
+      <div class="flex items-center gap-1.5 text-xs min-w-0 mb-0.5">
         <a class="font-semibold text-base-content/85 hover:text-base-content truncate" href="{{ reply.author.profile_url | default: '#' }}">{{ reply.author.name }}</a>
         {% if reply.parent and reply.root.id != reply.parent.id %}
           <span class="text-base-content/45 shrink-0">→</span>
@@ -64,7 +64,7 @@
         <div class="relative ml-auto shrink-0" @keydown.escape.window="menuOpen = false">
           <button
             type="button"
-            class="inline-flex items-center justify-center size-7 rounded-lg text-base-content/45 hover:bg-base-100 hover:text-base-content transition-colors"
+            class="inline-flex items-center justify-center size-7 rounded-lg text-base-content/45 hover:bg-base-200 hover:text-base-content transition-colors"
             @click.stop="menuOpen = !menuOpen"
             :aria-expanded="menuOpen.toString()"
             aria-haspopup="menu"
@@ -76,13 +76,13 @@
             x-show="menuOpen"
             x-cloak
             @click.outside="menuOpen = false"
-            class="reply-more-menu absolute right-0 top-full z-20 mt-1 min-w-[10.5rem] rounded-xl border border-base-300 bg-base-200 py-1 shadow-lg"
+            class="reply-more-menu absolute right-0 top-full z-20 mt-1 min-w-[10.5rem] rounded-xl border border-base-300 bg-base-100 py-1 shadow-lg"
             role="menu"
           >
             <button
               type="button"
               role="menuitem"
-              class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-base-content hover:bg-base-100"
+              class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-base-content hover:bg-base-200"
               @click="
                 const url = window.location.origin + window.location.pathname + window.location.search + '#reply_{{ reply.id }}';
                 window.copyToClipboard(url).then(() => { copied = true; setTimeout(() => copied = false, 2000); }).catch(() => {});
@@ -94,7 +94,7 @@
             </button>
             <a
               role="menuitem"
-              class="flex w-full items-center gap-2 px-3 py-2 text-sm text-base-content hover:bg-base-100"
+              class="flex w-full items-center gap-2 px-3 py-2 text-sm text-base-content hover:bg-base-200"
               :href="'/s/report-abuse?url=' + encodeURIComponent(window.location.origin + window.location.pathname + window.location.search + '#reply_{{ reply.id }}')"
               @click="menuOpen = false"
             >

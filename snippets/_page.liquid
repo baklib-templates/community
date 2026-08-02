@@ -3,7 +3,7 @@
 {% unless default_avatar_url  %}
     {% assign default_avatar_url = 'images/avatar.svg' |  asset_url %}
 {% endunless %}
-<article class="pin-card-soft p-5 hover:border-base-content/20 transition-colors">
+<article class="pin-card p-5 hover:border-base-content/25 transition-colors">
         <div class="flex flex-start gap-4">
             {% if site.settings.is_show_lucide_icons %}
             <div class="shrink-0 mt-1 text-base-content/70">
@@ -30,7 +30,7 @@
                 {% if page.settings.tags.size > 0 or page.settings.collection %}
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         {% if page.settings.collection %}
-                            <span class="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-full bg-base-100 text-base-content/80 border border-base-300">
+                            <span class="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-full bg-base-200 text-base-content/80 border border-base-300">
                                 {{ page.settings.collection }}
                             </span>
                         {% endif %}
@@ -64,7 +64,7 @@
             <!-- Upvote button -->
             <div class="shrink-0">
                 <button
-                    class="text-xs font-semibold text-center h-11 w-11 border border-base-300 rounded-2xl flex flex-col justify-center items-center hover:bg-base-100 text-base-content/70">
+                    class="text-xs font-semibold text-center h-11 w-11 border border-base-300 rounded-2xl flex flex-col justify-center items-center hover:bg-base-200 text-base-content/70">
                     <svg class="inline-flex fill-current mb-0.5" width="12" height="6"
                         xmlns="http://www.w3.org/2000/svg">
                         <path d="m0 6 6-6 6 6z"></path>

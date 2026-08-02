@@ -75,13 +75,28 @@ body.asleep #screen {
 
 /* ==========================================================================
    ProseMirror / BKE display (read-only)
-   Platform sets --bke-block-stack-gap: 1rem on every [bke-role] block,
-   which looks like excessive vertical padding on posts & short replies.
-   Keep editor (contenteditable=true) unchanged.
+   Logged-in pages load the reply EditorComponent; BKE :root uses
+   --bke-block-stack-gap: 1rem and editor-render also adds sibling *+p margins,
+   which stacks to ~2rem gaps. Scope compact tokens to cards + kill double margin.
+   Keep contenteditable=true (composer) unchanged except reply-composer chrome.
    ========================================================================== */
+
+/* Card-scoped tokens so display inherits even if :root stays at 1rem */
+article.pin-card,
+.pin-card[data-controller="load_more"] {
+  --bke-content-block-gap: 0.45rem;
+  --bke-block-stack-gap: 0.45rem;
+  --bke-content-paragraph-gap: 0.45rem;
+  --bke-content-line-height: 1.55;
+  --bke-content-list-padding-inline: 1rem;
+}
+
 .ProseMirror:not([contenteditable="true"]) {
-  --bke-block-stack-gap: 0.625rem;
-  line-height: 1.65;
+  --bke-content-block-gap: 0.45rem;
+  --bke-block-stack-gap: 0.45rem;
+  --bke-content-paragraph-gap: 0.45rem;
+  --bke-content-line-height: 1.55;
+  line-height: var(--bke-content-line-height);
 }
 
 .ProseMirror:not([contenteditable="true"]) > :first-child {
@@ -94,10 +109,46 @@ body.asleep #screen {
   margin-bottom: 0 !important;
 }
 
-/* Tailwind typography + BKE stacking on displayed content */
+/* Single stack: keep top-level margin-block, zero editor-render sibling *+p stacking */
+.ProseMirror:not([contenteditable="true"]) > *[bke-role] {
+  margin-block: var(--bke-block-stack-gap);
+}
+
+.ProseMirror:not([contenteditable="true"]) > pre:not([bke-role]) {
+  margin-block: var(--bke-block-stack-gap);
+}
+
+.ProseMirror:not([contenteditable="true"]) :is(
+  * + p,
+  * + div[bke-role="paragraph"],
+  p + *,
+  div[bke-role="paragraph"] + *,
+  * ~ blockquote
+) {
+  margin-top: 0;
+}
+
+.ProseMirror:not([contenteditable="true"]) :is(ol, ul) {
+  margin-block: var(--bke-block-stack-gap);
+  padding-inline: var(--bke-content-list-padding-inline);
+}
+
+.ProseMirror:not([contenteditable="true"]) > :is(ol, ul):first-child {
+  margin-top: 0;
+}
+
+.ProseMirror:not([contenteditable="true"]) > :is(ol, ul):last-child {
+  margin-bottom: 0;
+}
+
+/* Tailwind typography on displayed content — use same compact gap */
 .ProseMirror.prose:not([contenteditable="true"]) :where(p, [bke-role="paragraph"]) {
-  margin-top: var(--bke-block-stack-gap);
-  margin-bottom: var(--bke-block-stack-gap);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.ProseMirror.prose:not([contenteditable="true"]) > :where(p, [bke-role="paragraph"]) {
+  margin-block: var(--bke-block-stack-gap);
 }
 
 .ProseMirror.prose:not([contenteditable="true"]) > :where(p, [bke-role="paragraph"]):first-child {
@@ -109,20 +160,68 @@ body.asleep #screen {
 }
 
 .ProseMirror.prose:not([contenteditable="true"]) :where(h1, h2, h3, h4) {
-  margin-top: 1.1em;
-  margin-bottom: 0.45em;
+  margin-top: 1em;
+  margin-bottom: 0.35em;
 }
 
 .ProseMirror.prose:not([contenteditable="true"]) > :where(h1, h2, h3, h4):first-child {
   margin-top: 0;
 }
 
+/* Post + reply images: cap height, tighten gaps between media blocks */
+.ProseMirror.post-content:not([contenteditable="true"]) :where(img),
+.reply-content .ProseMirror:not([contenteditable="true"]) :where(img),
+.reply-content.ProseMirror:not([contenteditable="true"]) :where(img) {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  max-height: min(60vh, 26rem);
+  height: auto;
+  object-fit: contain;
+  margin-inline: auto;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .ProseMirror.post-content:not([contenteditable="true"]) :where(img) {
+    max-height: min(65vh, 32rem);
+  }
+}
+
+.ProseMirror.post-content:not([contenteditable="true"]) :where(figure, picture, [bke-role="image"]),
+.reply-content .ProseMirror:not([contenteditable="true"]) :where(figure, picture, [bke-role="image"]) {
+  margin-block: 0.4rem;
+}
+
+.ProseMirror.post-content:not([contenteditable="true"]) :where(
+  p:has(> img:only-child),
+  [bke-role="paragraph"]:has(> img:only-child),
+  p:has(> picture:only-child),
+  [bke-role="paragraph"]:has(> picture:only-child)
+) {
+  margin-block: 0.4rem;
+}
+
+.ProseMirror.post-content:not([contenteditable="true"]) :where(
+  [bke-role="image"] + [bke-role="image"],
+  figure + figure,
+  p:has(> img:only-child) + p:has(> img:only-child),
+  [bke-role="paragraph"]:has(> img:only-child) + [bke-role="paragraph"]:has(> img:only-child)
+) {
+  margin-top: 0.25rem;
+}
+
+.ProseMirror .editor_image {
+  padding: 0;
+}
+
 /* Replies: even tighter for short comments */
 .reply-content.ProseMirror,
 .reply-content .ProseMirror,
 .reply-content.ProseMirror:not([contenteditable="true"]) {
-  --bke-block-stack-gap: 0.35rem;
-  line-height: 1.55;
+  --bke-block-stack-gap: 0.3rem;
+  --bke-content-block-gap: 0.3rem;
+  line-height: 1.5;
   font-size: 0.9375rem;
 }
 
@@ -147,12 +246,108 @@ body.asleep #screen {
   display: none;
 }
 
+/* Logged-in reply composer: editor shell defaults to pt-32px + min-h-10rem */
+.reply-composer .editor__content,
+.pin-card[data-controller="load_more"] .editor__content {
+  min-height: 4.5rem !important;
+  padding: 0.5rem 0.75rem !important;
+}
+
+.reply-composer .editor__content_with_toc [data-toc-target="container"],
+.pin-card[data-controller="load_more"] .editor__content_with_toc [data-toc-target="container"] {
+  display: none !important;
+}
+
+.reply-composer {
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   Portal editors (new post / reply): solid white canvas + opaque toolbar menus
+   Desk ships .dropdown__popper { bg-white } via desk.tailwind; portal themes
+   only load editor.tailwind, so popper panels were transparent over content.
+   Also avoid theme canvas (base-100 tint) bleeding into the editable area.
+   ========================================================================== */
+.community-editor,
+.community-editor .editor,
+.reply-composer .editor,
+.pin-card .editor {
+  background-color: #ffffff !important;
+  --bke-content-bg: #ffffff !important;
+}
+
+.community-editor .editor__content,
+.reply-composer .editor__content,
+.pin-card .editor__content,
+.community-comments-card .editor__content {
+  background-color: #ffffff !important;
+}
+
+.community-editor .ProseMirror[contenteditable="true"],
+.reply-composer .ProseMirror[contenteditable="true"],
+.pin-card .ProseMirror[contenteditable="true"],
+.community-comments-card .ProseMirror[contenteditable="true"] {
+  background-color: #ffffff !important;
+  --bke-content-bg: #ffffff !important;
+}
+
+.community-editor .editor__toolbar,
+.reply-composer .editor__toolbar,
+.pin-card .editor__toolbar,
+.community-comments-card .editor__toolbar {
+  background-color: #ffffff !important;
+}
+
+/* Toolbar dropdown / popper panels (heading, lists, etc.) */
+.editor .popper-box.dropdown__popper,
+.editor .dropdown__popper,
+.popper-root .popper-box.dropdown__popper,
+.popper-box.dropdown__popper {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0.375rem !important;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.12),
+    0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.25rem !important;
+  max-width: 20rem;
+}
+
+.editor .popper-root,
+.popper-root {
+  z-index: 1100;
+}
+
+.community-hero {
+  aspect-ratio: 3 / 1;
+  min-height: 7.5rem;
+  max-height: 11rem;
+}
+
+@media (min-width: 768px) {
+  .community-hero {
+    aspect-ratio: 21 / 9;
+    min-height: 14rem;
+    max-height: 18rem;
+  }
+}
+
+.reply-inline-composer .form-textarea,
+.reply-inline-composer textarea {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #111827 !important;
+  min-height: 4.5rem;
+}
+
 /* ==========================================================================
    Reply thread layout
    ========================================================================== */
 .reply-list {
   list-style: none;
-  margin: 0;
+  margin: 0.5rem 0 0;
   padding: 0;
 }
 
@@ -161,19 +356,19 @@ body.asleep #screen {
 }
 
 .reply-item--root {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
   border-top: 1px solid hsl(var(--tw-base-300) / 0.7);
 }
 
 .reply-item--root:first-child {
   border-top: 0;
-  padding-top: 0.25rem;
+  padding-top: 0.125rem;
 }
 
 .reply-item--nested {
-  padding-top: 0.625rem;
-  padding-bottom: 0.625rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
 }
 
 .reply-actions {
@@ -181,7 +376,7 @@ body.asleep #screen {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.125rem;
-  margin-top: 0.375rem;
+  margin-top: 0.25rem;
   margin-left: 0;
   padding-left: 0;
 }

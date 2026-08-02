@@ -4,7 +4,7 @@
   {% assign default_avatar_url = 'images/avatar.svg' | asset_url %}
 {% endunless %}
 
-<main class="grow bg-base-100">
+<main class="grow bg-base-200">
   <section class="py-6 md:py-10">
     <div class="max-w-7xl px-4 mx-auto sm:px-6">
       {% comment %} Discourse 三栏布局: 左导航 | 主内容 | 右时间线 {% endcomment %}
@@ -47,7 +47,7 @@
             <div class="flex-1 min-w-0">
               <article class="mb-6 pin-card p-6 md:p-8">
                 {% if current_user and page.author.id == current_user.member_id and page.published_at == blank %}
-                  <div class="mb-4 rounded-2xl border border-base-300 bg-base-100 px-4 py-3 text-sm">
+                  <div class="mb-4 rounded-2xl border border-base-300 bg-base-200 px-4 py-3 text-sm">
                     <p class="mb-1 text-base-content/80">{{ 'generic.under_review' | t }}</p>
                     <a href="{{ statics['me'] }}" class="font-semibold text-base-content hover:underline">{{ 'me.view_status' | t }}</a>
                   </div>

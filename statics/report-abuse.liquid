@@ -41,7 +41,7 @@
           <input type="hidden" name="{{ form.feedback_message_field_name }}" data-report-abuse-feedback-target="messageField" />
           <input type="hidden" name="{{ form.feedback_emoji_field_name }}" value="{{ default_feedback_emoji | escape_once }}" />
 
-          <div class="space-y-6 rounded-2xl border border-base-300 bg-base-200 p-5 sm:p-8 shadow-sm">
+          <div class="space-y-6 rounded-2xl border border-base-300 bg-base-100 p-5 sm:p-8 shadow-sm">
             <div role="alert" data-report-abuse-feedback-target="formError" class="hidden items-start gap-2 rounded-xl border border-error/40 bg-error/10 px-3 py-2.5 text-sm text-error">
               {% render 'icon', name: 'info', class: 'size-4 shrink-0' %}
               <span>{{ 'report_abuse.error' | t }}</span>
@@ -136,7 +136,7 @@
         {% endform_tag %}
       </section>
     {% else %}
-      <div class="flex items-start gap-3 rounded-2xl border border-base-300 bg-base-200/60 p-6 text-sm text-base-content/70">
+      <div class="flex items-start gap-3 rounded-2xl border border-base-300 bg-base-100/80 p-6 text-sm text-base-content/70">
         {% render 'icon', name: 'info', class: 'size-5 shrink-0 text-base-content/50' %}
         <p>{{ 'report_abuse.unavailable' | t }}</p>
       </div>

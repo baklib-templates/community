@@ -25,7 +25,7 @@
     }
 }
 
-/* Forms — Pinterest: 16px radius, cream fill, blue focus ring */
+/* Forms — inset fields on content panels; search pill sits on page canvas */
 input[type="search"]::-webkit-search-decoration,
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-results-button,
@@ -68,11 +68,11 @@ input[type="search"]::-webkit-search-results-decoration {
     @apply text-primary border-2 border-base-300;
 }
 
-/* Pill search */
+/* Pill search — white field on canvas (sidebar chrome) */
 .form-search-pill {
-    @apply w-full rounded-full border-0 bg-base-200 text-base-content text-sm py-3 pl-11 pr-4;
+    @apply w-full rounded-full border border-base-300 bg-base-100 text-base-content text-sm py-3 pl-11 pr-4;
     @apply placeholder:text-base-content/40;
-    @apply focus:outline-none focus:ring-2 focus:ring-info focus:bg-base-100;
+    @apply focus:outline-none focus:ring-2 focus:ring-info focus:border-transparent;
 }
 
 /* Chrome, Safari and Opera */
@@ -107,24 +107,24 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 .btn2-ghost {
-    @apply !text-base-content !bg-transparent hover:!bg-base-200 hover:!text-base-content border border-base-300 font-semibold rounded-2xl;
+    @apply !text-base-content !bg-transparent hover:!bg-base-100 hover:!text-base-content border border-base-300 font-semibold rounded-2xl;
 }
 
-/* Surface hierarchy:
-   base-100 = page canvas (tinted wash)
-   base-200 = elevated cards / panels (typically white)
-   Do not paint every region with base-100. */
+/* Surface hierarchy (Discourse-like):
+   base-200 = page canvas / chrome wash
+   base-100 = primary content panels (posts, comments, topic rows)
+   Sidebar chrome stays quieter than content — no competing white blocks. */
 .pin-card {
-    @apply bg-base-200 border border-base-300 rounded-2xl shadow-sm;
+    @apply bg-base-100 border border-base-300 rounded-2xl shadow-sm;
 }
 
 .pin-card-soft {
-    @apply bg-base-200 border border-base-300/80 rounded-2xl;
+    @apply bg-transparent border border-base-300/70 rounded-2xl;
 }
 
-/* Filter / nav chip */
+/* Filter / nav chip — sits on canvas */
 .pin-chip {
-    @apply inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-full bg-base-200 text-base-content border border-base-300 hover:border-base-content/20 transition-colors;
+    @apply inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-full bg-base-100 text-base-content border border-base-300 hover:border-base-content/20 transition-colors;
 }
 
 .pin-chip-active {

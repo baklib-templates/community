@@ -26,7 +26,7 @@
                 {% for c in collections %}
                   {% assign collection_name = c | strip %}
                   {% if collection_name != "" %}
-                    <div class="border border-base-300 rounded-xl p-4 bg-base-200">
+                    <div class="border border-base-300 rounded-xl p-4 bg-base-100">
                       <h3 class="text-sm font-medium text-base-content mb-2">
                         {{ 'tags_hub.collection_heading' | t }}{{ collection_name }}
                       </h3>
@@ -96,7 +96,7 @@
                 {% for f in features %}
                   {% assign feature_name = f | strip %}
                   {% if feature_name != "" %}
-                    <div class="border border-base-300 rounded-xl p-4 bg-base-200">
+                    <div class="border border-base-300 rounded-xl p-4 bg-base-100">
                       <h3 class="text-sm font-medium text-base-content mb-2">
                         {{ 'tags_hub.feature_heading' | t }}{{ feature_name }}
                       </h3>

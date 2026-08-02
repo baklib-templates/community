@@ -39,7 +39,7 @@
   }
 }
 
-/* Forms — Pinterest: 16px radius, cream fill, blue focus ring */
+/* Forms — inset fields on content panels; search pill sits on page canvas */
 
 input[type="search"]::-webkit-search-decoration,
 input[type="search"]::-webkit-search-cancel-button,
@@ -116,14 +116,16 @@ input[type="search"]::-webkit-search-results-decoration {
   color: hsl(var(--tw-primary) / var(--tw-text-opacity, 1));
 }
 
-/* Pill search */
+/* Pill search — white field on canvas (sidebar chrome) */
 
 .form-search-pill {
   width: 100%;
   border-radius: 9999px;
-  border-width: 0px;
+  border-width: 1px;
+  --tw-border-opacity: 1;
+  border-color: hsl(var(--tw-base-300) / var(--tw-border-opacity, 1));
   --tw-bg-opacity: 1;
-  background-color: hsl(var(--tw-base-200) / var(--tw-bg-opacity, 1));
+  background-color: hsl(var(--tw-base-100) / var(--tw-bg-opacity, 1));
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
   padding-left: 2.75rem;
@@ -143,8 +145,7 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 .form-search-pill:focus {
-  --tw-bg-opacity: 1;
-  background-color: hsl(var(--tw-base-100) / var(--tw-bg-opacity, 1));
+  border-color: transparent;
   outline: 2px solid transparent;
   outline-offset: 2px;
   --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
@@ -242,15 +243,15 @@ input[type="search"]::-webkit-search-results-decoration {
 
 .btn2-ghost:hover {
   --tw-bg-opacity: 1 !important;
-  background-color: hsl(var(--tw-base-200) / var(--tw-bg-opacity, 1)) !important;
+  background-color: hsl(var(--tw-base-100) / var(--tw-bg-opacity, 1)) !important;
   --tw-text-opacity: 1 !important;
   color: hsl(var(--tw-base-content) / var(--tw-text-opacity, 1)) !important;
 }
 
-/* Surface hierarchy:
-   base-100 = page canvas (tinted wash)
-   base-200 = elevated cards / panels (typically white)
-   Do not paint every region with base-100. */
+/* Surface hierarchy (Discourse-like):
+   base-200 = page canvas / chrome wash
+   base-100 = primary content panels (posts, comments, topic rows)
+   Sidebar chrome stays quieter than content — no competing white blocks. */
 
 .pin-card {
   border-radius: 1rem;
@@ -258,7 +259,7 @@ input[type="search"]::-webkit-search-results-decoration {
   --tw-border-opacity: 1;
   border-color: hsl(var(--tw-base-300) / var(--tw-border-opacity, 1));
   --tw-bg-opacity: 1;
-  background-color: hsl(var(--tw-base-200) / var(--tw-bg-opacity, 1));
+  background-color: hsl(var(--tw-base-100) / var(--tw-bg-opacity, 1));
   --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
@@ -267,12 +268,11 @@ input[type="search"]::-webkit-search-results-decoration {
 .pin-card-soft {
   border-radius: 1rem;
   border-width: 1px;
-  border-color: hsl(var(--tw-base-300) / 0.8);
-  --tw-bg-opacity: 1;
-  background-color: hsl(var(--tw-base-200) / var(--tw-bg-opacity, 1));
+  border-color: hsl(var(--tw-base-300) / 0.7);
+  background-color: transparent;
 }
 
-/* Filter / nav chip */
+/* Filter / nav chip — sits on canvas */
 
 .pin-chip {
   display: inline-flex;
@@ -283,7 +283,7 @@ input[type="search"]::-webkit-search-results-decoration {
   --tw-border-opacity: 1;
   border-color: hsl(var(--tw-base-300) / var(--tw-border-opacity, 1));
   --tw-bg-opacity: 1;
-  background-color: hsl(var(--tw-base-200) / var(--tw-bg-opacity, 1));
+  background-color: hsl(var(--tw-base-100) / var(--tw-bg-opacity, 1));
   padding-left: 1rem;
   padding-right: 1rem;
   padding-top: 0.5rem;
@@ -4291,16 +4291,8 @@ video {
   z-index: 50;
 }
 
-.z-\[1\] {
-  z-index: 1;
-}
-
 .z-\[200\] {
   z-index: 200;
-}
-
-.z-\[2\] {
-  z-index: 2;
 }
 
 .z-\[60\] {
@@ -4367,6 +4359,11 @@ video {
 .my-2 {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
+}
+
+.my-3 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
 .my-4 {
@@ -4509,6 +4506,13 @@ video {
   box-sizing: content-box;
 }
 
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .line-clamp-3 {
   overflow: hidden;
   display: -webkit-box;
@@ -4621,12 +4625,12 @@ video {
   height: 100%;
 }
 
-.min-h-0 {
-  min-height: 0px;
+.max-h-56 {
+  max-height: 14rem;
 }
 
-.min-h-\[12rem\] {
-  min-height: 12rem;
+.min-h-0 {
+  min-height: 0px;
 }
 
 .min-h-fit {
@@ -4755,8 +4759,20 @@ video {
   max-width: min(100vw - 2rem,24rem);
 }
 
+.max-w-full {
+  max-width: 100%;
+}
+
 .max-w-none {
   max-width: none;
+}
+
+.max-w-sm {
+  max-width: 24rem;
+}
+
+.max-w-xl {
+  max-width: 36rem;
 }
 
 .max-w-xs {
@@ -5112,6 +5128,11 @@ video {
   border-color: hsl(var(--tw-base-100) / var(--tw-border-opacity, 1));
 }
 
+.border-base-200 {
+  --tw-border-opacity: 1;
+  border-color: hsl(var(--tw-base-200) / var(--tw-border-opacity, 1));
+}
+
 .border-base-300 {
   --tw-border-opacity: 1;
   border-color: hsl(var(--tw-base-300) / var(--tw-border-opacity, 1));
@@ -5187,8 +5208,8 @@ video {
   background-color: hsl(var(--tw-base-100) / 0.6);
 }
 
-.bg-base-100\/70 {
-  background-color: hsl(var(--tw-base-100) / 0.7);
+.bg-base-100\/80 {
+  background-color: hsl(var(--tw-base-100) / 0.8);
 }
 
 .bg-base-200 {
@@ -5196,12 +5217,12 @@ video {
   background-color: hsl(var(--tw-base-200) / var(--tw-bg-opacity, 1));
 }
 
-.bg-base-200\/60 {
-  background-color: hsl(var(--tw-base-200) / 0.6);
+.bg-base-200\/80 {
+  background-color: hsl(var(--tw-base-200) / 0.8);
 }
 
-.bg-base-200\/95 {
-  background-color: hsl(var(--tw-base-200) / 0.95);
+.bg-base-200\/90 {
+  background-color: hsl(var(--tw-base-200) / 0.9);
 }
 
 .bg-base-300 {
@@ -5246,6 +5267,10 @@ video {
 .bg-white {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
+.bg-opacity-50 {
+  --tw-bg-opacity: 0.5;
 }
 
 .bg-gradient-to-br {
@@ -5314,6 +5339,11 @@ video {
 
 .fill-current {
   fill: currentColor;
+}
+
+.object-contain {
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .object-cover {
@@ -5453,10 +5483,6 @@ video {
   padding-bottom: 2rem;
 }
 
-.pb-10 {
-  padding-bottom: 2.5rem;
-}
-
 .pb-12 {
   padding-bottom: 3rem;
 }
@@ -5471,6 +5497,10 @@ video {
 
 .pb-6 {
   padding-bottom: 1.5rem;
+}
+
+.pb-8 {
+  padding-bottom: 2rem;
 }
 
 .pe-4 {
@@ -5511,6 +5541,10 @@ video {
 
 .pt-16 {
   padding-top: 4rem;
+}
+
+.pt-2 {
+  padding-top: 0.5rem;
 }
 
 .pt-3 {
@@ -5716,10 +5750,6 @@ video {
   opacity: 1;
 }
 
-.opacity-40 {
-  opacity: 0.4;
-}
-
 .opacity-70 {
   opacity: 0.7;
 }
@@ -5777,8 +5807,8 @@ video {
   --tw-ring-color: hsl(var(--tw-primary) / var(--tw-ring-opacity, 1));
 }
 
-.backdrop-blur-sm {
-  --tw-backdrop-blur: blur(4px);
+.backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
   backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
 }
 
@@ -5952,14 +5982,29 @@ body.asleep #screen {
 
 /* ==========================================================================
    ProseMirror / BKE display (read-only)
-   Platform sets --bke-block-stack-gap: 1rem on every [bke-role] block,
-   which looks like excessive vertical padding on posts & short replies.
-   Keep editor (contenteditable=true) unchanged.
+   Logged-in pages load the reply EditorComponent; BKE :root uses
+   --bke-block-stack-gap: 1rem and editor-render also adds sibling *+p margins,
+   which stacks to ~2rem gaps. Scope compact tokens to cards + kill double margin.
+   Keep contenteditable=true (composer) unchanged except reply-composer chrome.
    ========================================================================== */
 
+/* Card-scoped tokens so display inherits even if :root stays at 1rem */
+
+article.pin-card,
+.pin-card[data-controller="load_more"] {
+  --bke-content-block-gap: 0.45rem;
+  --bke-block-stack-gap: 0.45rem;
+  --bke-content-paragraph-gap: 0.45rem;
+  --bke-content-line-height: 1.55;
+  --bke-content-list-padding-inline: 1rem;
+}
+
 .ProseMirror:not([contenteditable="true"]) {
-  --bke-block-stack-gap: 0.625rem;
-  line-height: 1.65;
+  --bke-content-block-gap: 0.45rem;
+  --bke-block-stack-gap: 0.45rem;
+  --bke-content-paragraph-gap: 0.45rem;
+  --bke-content-line-height: 1.55;
+  line-height: var(--bke-content-line-height);
 }
 
 .ProseMirror:not([contenteditable="true"]) > :first-child {
@@ -5972,11 +6017,48 @@ body.asleep #screen {
   margin-bottom: 0 !important;
 }
 
-/* Tailwind typography + BKE stacking on displayed content */
+/* Single stack: keep top-level margin-block, zero editor-render sibling *+p stacking */
+
+.ProseMirror:not([contenteditable="true"]) > *[bke-role] {
+  margin-block: var(--bke-block-stack-gap);
+}
+
+.ProseMirror:not([contenteditable="true"]) > pre:not([bke-role]) {
+  margin-block: var(--bke-block-stack-gap);
+}
+
+.ProseMirror:not([contenteditable="true"]) :is(
+  * + p,
+  * + div[bke-role="paragraph"],
+  p + *,
+  div[bke-role="paragraph"] + *,
+  * ~ blockquote
+) {
+  margin-top: 0;
+}
+
+.ProseMirror:not([contenteditable="true"]) :is(ol, ul) {
+  margin-block: var(--bke-block-stack-gap);
+  padding-inline: var(--bke-content-list-padding-inline);
+}
+
+.ProseMirror:not([contenteditable="true"]) > :is(ol, ul):first-child {
+  margin-top: 0;
+}
+
+.ProseMirror:not([contenteditable="true"]) > :is(ol, ul):last-child {
+  margin-bottom: 0;
+}
+
+/* Tailwind typography on displayed content — use same compact gap */
 
 .ProseMirror.prose:not([contenteditable="true"]) :where(p, [bke-role="paragraph"]) {
-  margin-top: var(--bke-block-stack-gap);
-  margin-bottom: var(--bke-block-stack-gap);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.ProseMirror.prose:not([contenteditable="true"]) > :where(p, [bke-role="paragraph"]) {
+  margin-block: var(--bke-block-stack-gap);
 }
 
 .ProseMirror.prose:not([contenteditable="true"]) > :where(p, [bke-role="paragraph"]):first-child {
@@ -5988,12 +6070,61 @@ body.asleep #screen {
 }
 
 .ProseMirror.prose:not([contenteditable="true"]) :where(h1, h2, h3, h4) {
-  margin-top: 1.1em;
-  margin-bottom: 0.45em;
+  margin-top: 1em;
+  margin-bottom: 0.35em;
 }
 
 .ProseMirror.prose:not([contenteditable="true"]) > :where(h1, h2, h3, h4):first-child {
   margin-top: 0;
+}
+
+/* Post + reply images: cap height, tighten gaps between media blocks */
+
+.ProseMirror.post-content:not([contenteditable="true"]) :where(img),
+.reply-content .ProseMirror:not([contenteditable="true"]) :where(img),
+.reply-content.ProseMirror:not([contenteditable="true"]) :where(img) {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  max-height: min(60vh, 26rem);
+  height: auto;
+  -o-object-fit: contain;
+     object-fit: contain;
+  margin-inline: auto;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .ProseMirror.post-content:not([contenteditable="true"]) :where(img) {
+    max-height: min(65vh, 32rem);
+  }
+}
+
+.ProseMirror.post-content:not([contenteditable="true"]) :where(figure, picture, [bke-role="image"]),
+.reply-content .ProseMirror:not([contenteditable="true"]) :where(figure, picture, [bke-role="image"]) {
+  margin-block: 0.4rem;
+}
+
+.ProseMirror.post-content:not([contenteditable="true"]) :where(
+  p:has(> img:only-child),
+  [bke-role="paragraph"]:has(> img:only-child),
+  p:has(> picture:only-child),
+  [bke-role="paragraph"]:has(> picture:only-child)
+) {
+  margin-block: 0.4rem;
+}
+
+.ProseMirror.post-content:not([contenteditable="true"]) :where(
+  [bke-role="image"] + [bke-role="image"],
+  figure + figure,
+  p:has(> img:only-child) + p:has(> img:only-child),
+  [bke-role="paragraph"]:has(> img:only-child) + [bke-role="paragraph"]:has(> img:only-child)
+) {
+  margin-top: 0.25rem;
+}
+
+.ProseMirror .editor_image {
+  padding: 0;
 }
 
 /* Replies: even tighter for short comments */
@@ -6001,8 +6132,9 @@ body.asleep #screen {
 .reply-content.ProseMirror,
 .reply-content .ProseMirror,
 .reply-content.ProseMirror:not([contenteditable="true"]) {
-  --bke-block-stack-gap: 0.35rem;
-  line-height: 1.55;
+  --bke-block-stack-gap: 0.3rem;
+  --bke-content-block-gap: 0.3rem;
+  line-height: 1.5;
   font-size: 0.9375rem;
 }
 
@@ -6027,13 +6159,112 @@ body.asleep #screen {
   display: none;
 }
 
+/* Logged-in reply composer: editor shell defaults to pt-32px + min-h-10rem */
+
+.reply-composer .editor__content,
+.pin-card[data-controller="load_more"] .editor__content {
+  min-height: 4.5rem !important;
+  padding: 0.5rem 0.75rem !important;
+}
+
+.reply-composer .editor__content_with_toc [data-toc-target="container"],
+.pin-card[data-controller="load_more"] .editor__content_with_toc [data-toc-target="container"] {
+  display: none !important;
+}
+
+.reply-composer {
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   Portal editors (new post / reply): solid white canvas + opaque toolbar menus
+   Desk ships .dropdown__popper { bg-white } via desk.tailwind; portal themes
+   only load editor.tailwind, so popper panels were transparent over content.
+   Also avoid theme canvas (base-100 tint) bleeding into the editable area.
+   ========================================================================== */
+
+.community-editor,
+.community-editor .editor,
+.reply-composer .editor,
+.pin-card .editor {
+  background-color: #ffffff !important;
+  --bke-content-bg: #ffffff !important;
+}
+
+.community-editor .editor__content,
+.reply-composer .editor__content,
+.pin-card .editor__content,
+.community-comments-card .editor__content {
+  background-color: #ffffff !important;
+}
+
+.community-editor .ProseMirror[contenteditable="true"],
+.reply-composer .ProseMirror[contenteditable="true"],
+.pin-card .ProseMirror[contenteditable="true"],
+.community-comments-card .ProseMirror[contenteditable="true"] {
+  background-color: #ffffff !important;
+  --bke-content-bg: #ffffff !important;
+}
+
+.community-editor .editor__toolbar,
+.reply-composer .editor__toolbar,
+.pin-card .editor__toolbar,
+.community-comments-card .editor__toolbar {
+  background-color: #ffffff !important;
+}
+
+/* Toolbar dropdown / popper panels (heading, lists, etc.) */
+
+.editor .popper-box.dropdown__popper,
+.editor .dropdown__popper,
+.popper-root .popper-box.dropdown__popper,
+.popper-box.dropdown__popper {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0.375rem !important;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.12),
+    0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.25rem !important;
+  max-width: 20rem;
+}
+
+.editor .popper-root,
+.popper-root {
+  z-index: 1100;
+}
+
+.community-hero {
+  aspect-ratio: 3 / 1;
+  min-height: 7.5rem;
+  max-height: 11rem;
+}
+
+@media (min-width: 768px) {
+  .community-hero {
+    aspect-ratio: 21 / 9;
+    min-height: 14rem;
+    max-height: 18rem;
+  }
+}
+
+.reply-inline-composer .form-textarea,
+.reply-inline-composer textarea {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #111827 !important;
+  min-height: 4.5rem;
+}
+
 /* ==========================================================================
    Reply thread layout
    ========================================================================== */
 
 .reply-list {
   list-style: none;
-  margin: 0;
+  margin: 0.5rem 0 0;
   padding: 0;
 }
 
@@ -6042,19 +6273,19 @@ body.asleep #screen {
 }
 
 .reply-item--root {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
   border-top: 1px solid hsl(var(--tw-base-300) / 0.7);
 }
 
 .reply-item--root:first-child {
   border-top: 0;
-  padding-top: 0.25rem;
+  padding-top: 0.125rem;
 }
 
 .reply-item--nested {
-  padding-top: 0.625rem;
-  padding-bottom: 0.625rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
 }
 
 .reply-actions {
@@ -6062,7 +6293,7 @@ body.asleep #screen {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.125rem;
-  margin-top: 0.375rem;
+  margin-top: 0.25rem;
   margin-left: 0;
   padding-left: 0;
 }
@@ -6238,8 +6469,8 @@ body.asleep #screen {
   padding-bottom: 0px;
 }
 
-.hover\:border-base-content\/20:hover {
-  border-color: hsl(var(--tw-base-content) / 0.2);
+.hover\:border-base-content\/25:hover {
+  border-color: hsl(var(--tw-base-content) / 0.25);
 }
 
 .hover\:border-base-content\/30:hover {
@@ -6330,6 +6561,11 @@ body.asleep #screen {
     display: none;
   }
 
+  .sm\:size-8 {
+    width: 2rem;
+    height: 2rem;
+  }
+
   .sm\:w-auto {
     width: auto;
   }
@@ -6381,15 +6617,51 @@ body.asleep #screen {
     padding-right: 0px;
   }
 
+  .sm\:px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
   .sm\:px-6 {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
+
+  .sm\:pt-5 {
+    padding-top: 1.25rem;
+  }
+
+  .sm\:text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .sm\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .sm\:text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
 }
 
 @media (min-width: 768px) {
+  .md\:absolute {
+    position: absolute;
+  }
+
   .md\:sticky {
     position: sticky;
+  }
+
+  .md\:left-\[42rem\] {
+    left: 42rem;
+  }
+
+  .md\:top-1\/2 {
+    top: 50%;
   }
 
   .md\:top-16 {
@@ -6417,6 +6689,10 @@ body.asleep #screen {
     margin-bottom: 0.25rem;
   }
 
+  .md\:mb-3 {
+    margin-bottom: 0.75rem;
+  }
+
   .md\:ml-6 {
     margin-left: 1.5rem;
   }
@@ -6431,6 +6707,13 @@ body.asleep #screen {
 
   .md\:mt-0 {
     margin-top: 0px;
+  }
+
+  .md\:line-clamp-none {
+    overflow: visible;
+    display: block;
+    -webkit-box-orient: horizontal;
+    -webkit-line-clamp: none;
   }
 
   .md\:block {
@@ -6449,10 +6732,6 @@ body.asleep #screen {
     height: calc(100dvh - 64px);
   }
 
-  .md\:min-h-\[16rem\] {
-    min-height: 16rem;
-  }
-
   .md\:w-60 {
     width: 15rem;
   }
@@ -6465,8 +6744,16 @@ body.asleep #screen {
     width: 18rem;
   }
 
+  .md\:w-\[48rem\] {
+    width: 48rem;
+  }
+
   .md\:w-full {
     width: 100%;
+  }
+
+  .md\:max-w-none {
+    max-width: none;
   }
 
   .md\:shrink {
@@ -6479,6 +6766,11 @@ body.asleep #screen {
 
   .md\:grow {
     flex-grow: 1;
+  }
+
+  .md\:-translate-y-1\/2 {
+    --tw-translate-y: -50%;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   }
 
   .md\:grid-cols-2 {
@@ -6509,14 +6801,18 @@ body.asleep #screen {
     gap: 0px;
   }
 
+  .md\:gap-6 {
+    gap: 1.5rem;
+  }
+
   .md\:gap-8 {
     gap: 2rem;
   }
 
-  .md\:space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  .md\:space-y-8 > :not([hidden]) ~ :not([hidden]) {
     --tw-space-y-reverse: 0;
-    margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
-    margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+    margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse)));
+    margin-bottom: calc(2rem * var(--tw-space-y-reverse));
   }
 
   .md\:divide-x > :not([hidden]) ~ :not([hidden]) {
@@ -6556,6 +6852,11 @@ body.asleep #screen {
     padding-right: 1rem;
   }
 
+  .md\:px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
   .md\:py-10 {
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
@@ -6576,17 +6877,18 @@ body.asleep #screen {
     padding-bottom: 1rem;
   }
 
+  .md\:py-6 {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
   .md\:py-8 {
     padding-top: 2rem;
     padding-bottom: 2rem;
   }
 
-  .md\:pb-14 {
-    padding-bottom: 3.5rem;
-  }
-
-  .md\:pb-16 {
-    padding-bottom: 4rem;
+  .md\:pb-12 {
+    padding-bottom: 3rem;
   }
 
   .md\:pb-20 {
@@ -6597,6 +6899,10 @@ body.asleep #screen {
     padding-inline-end: 0px;
   }
 
+  .md\:pl-4 {
+    padding-left: 1rem;
+  }
+
   .md\:pl-6 {
     padding-left: 1.5rem;
   }
@@ -6605,24 +6911,28 @@ body.asleep #screen {
     padding-right: 0.5rem;
   }
 
-  .md\:pr-6 {
-    padding-right: 1.5rem;
+  .md\:pr-32 {
+    padding-right: 8rem;
   }
 
-  .md\:pt-10 {
-    padding-top: 2.5rem;
+  .md\:pr-4 {
+    padding-right: 1rem;
+  }
+
+  .md\:pr-6 {
+    padding-right: 1.5rem;
   }
 
   .md\:pt-12 {
     padding-top: 3rem;
   }
 
-  .md\:pt-16 {
-    padding-top: 4rem;
-  }
-
   .md\:pt-20 {
     padding-top: 5rem;
+  }
+
+  .md\:pt-8 {
+    padding-top: 2rem;
   }
 
   .md\:text-left {
@@ -6643,11 +6953,19 @@ body.asleep #screen {
     font-size: 1.25rem;
     line-height: 1.75rem;
   }
+
+  .md\:leading-relaxed {
+    line-height: 1.625;
+  }
 }
 
 @media (min-width: 1024px) {
   .lg\:sticky {
     position: sticky;
+  }
+
+  .lg\:left-\[48rem\] {
+    left: 48rem;
   }
 
   .lg\:top-16 {
@@ -6672,6 +6990,10 @@ body.asleep #screen {
 
   .lg\:flex-col {
     flex-direction: column;
+  }
+
+  .lg\:gap-4 {
+    gap: 1rem;
   }
 
   .lg\:gap-6 {
@@ -6700,6 +7022,10 @@ body.asleep #screen {
     padding-left: 2.5rem;
   }
 
+  .lg\:pl-8 {
+    padding-left: 2rem;
+  }
+
   .lg\:pr-10 {
     padding-right: 2.5rem;
   }
@@ -6710,6 +7036,10 @@ body.asleep #screen {
 
   .lg\:pr-20 {
     padding-right: 5rem;
+  }
+
+  .lg\:pr-8 {
+    padding-right: 2rem;
   }
 }
 

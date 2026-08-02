@@ -17,13 +17,15 @@
       required />
     </div>
 
-    <div class="pin-card overflow-hidden">
+    <div class="pin-card overflow-visible">
       <label for="content" class="mb-2 inline-flex items-center gap-1.5 px-4 pt-3 font-bold text-base-content">
         {% render 'icon', name: 'file-text', class: 'size-4 shrink-0 text-base-content/55' %}
         <span>{{ 'generic.content' | t }}</span>
       </label>
       {% assign content = page.settings.content %}
-      {% form_field_tag 'richtext', 'page[template_variables][content]', content, toolbar: 'full', under_el_id: '#edit-info-bar-container' %}
+      <div class="community-editor border-t border-base-300 bg-white">
+        {% form_field_tag 'richtext', 'page[template_variables][content]', content, toolbar: 'full', under_el_id: '#edit-info-bar-container', class: 'community-editor' %}
+      </div>
     </div>
 
     {% if site.settings.is_show_collection_feature_tags != false %}
