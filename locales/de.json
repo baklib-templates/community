@@ -13,7 +13,8 @@
   },
   "prompts": {
     "page_restricted": "Diese Seite ist nur mit Anmeldung erreichbar",
-    "redirect_login_edit": "Weiterleitung zur Anmeldung…"
+    "redirect_login_edit": "Weiterleitung zur Anmeldung…",
+    "delete_post": "Diesen Beitrag wirklich löschen? Das kann nicht rückgängig gemacht werden."
   },
   "hero": {
     "default_slogan": "👋 Eine Maker-Community zum Lernen und Wachsen",

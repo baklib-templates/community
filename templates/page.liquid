@@ -178,7 +178,7 @@
                 <!-- Content panel elevated above canvas -->
                 <div class="min-w-0 grow">
                   <article class="mb-3 community-post-card pin-card">
-                    {% if current_user and page.author.id == current_user.member_id and page.published_at == blank %}
+                    {% if current_user and page.author.id == current_user.member_hashid and page.published_at == blank %}
                       <div class="mb-3 rounded-xl border border-base-300 bg-base-200 px-3 py-2.5 text-sm">
                         <p class="mb-1 text-base-content/80">{{ 'generic.under_review' | t }}</p>
                         <a href="{{ statics['me'] }}" class="font-semibold text-base-content hover:underline">{{ 'me.view_status' | t }}</a>
@@ -224,16 +224,14 @@
 
                   </article>
 
-                  {% if page.author.id == current_user.member_id %}
+                  {% if page.author.id == current_user.member_hashid %}
                     <div class="my-3">
                       <div class="relative p-3 rounded-2xl border border-base-300 bg-base-200">
                         <div class="items-center space-y-3 sm:flex sm:space-y-0 sm:space-x-5">
                             <a href="/s/edit?page_path={{ page.full_slug }}" class="btn2">
                               <span>{{ 'buttons.edit' | t}}</span>
                             </a>
-                            {% form_tag 'delete_page', page %}
-                              <button class="btn2 btn2-ghost"> {{ 'buttons.delete' | t}} </button>
-                            {% endform_tag %}
+                            {% render 'delete_page_button', page: page %}
                         </div>
                       </div>
                     </div>

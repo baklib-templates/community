@@ -25,7 +25,7 @@
     }
 }
 
-/* Forms — inset fields on content panels; search pill sits on page canvas */
+/* Forms — white fields on canvas (base-200) so they match the editor / tag picker */
 input[type="search"]::-webkit-search-decoration,
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-results-button,
@@ -39,7 +39,7 @@ input[type="search"]::-webkit-search-results-decoration {
 .form-select,
 .form-checkbox,
 .form-radio {
-    @apply bg-base-200 border border-base-300 text-base-content;
+    @apply bg-white border border-base-300 text-base-content;
 }
 
 .form-input,
@@ -95,11 +95,11 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 .btn2 {
-    @apply px-4 py-2.5 min-h-10;
+    @apply px-4 py-1.5 min-h-10;
 }
 
 .btn2-sm {
-    @apply px-3.5 py-2 text-xs;
+    @apply px-2.5 py-0.5 text-xs;
 }
 
 .btn2-secondary {
@@ -107,7 +107,7 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 .btn2-ghost {
-    @apply !text-base-content !bg-transparent hover:!bg-base-100 hover:!text-base-content border border-base-300 font-semibold rounded-2xl;
+    @apply !bg-white !text-base-content border border-base-300 font-semibold rounded-2xl;
 }
 
 /* Surface hierarchy (Discourse-like):

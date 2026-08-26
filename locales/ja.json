@@ -13,7 +13,8 @@
   },
   "prompts": {
     "page_restricted": "このページはログインが必要です",
-    "redirect_login_edit": "ログインへリダイレクトしています…"
+    "redirect_login_edit": "ログインへリダイレクトしています…",
+    "delete_post": "この投稿を削除しますか？この操作は元に戻せません。"
   },
   "hero": {
     "default_slogan": "👋 学び合い成長するメーカーコミュニティ",

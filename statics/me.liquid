@@ -109,7 +109,7 @@
                       </div>
                     {% else %}
                       {% for item in my_pages %}
-                        {% render 'page', page: item, show_review_badge: true %}
+                        {% render 'page', page: item, show_review_badge: true, show_owner_actions: true %}
                       {% endfor %}
                     {% endif %}
                   </div>

@@ -13,7 +13,8 @@
   },
   "prompts": {
     "page_restricted": "This page can only be accessed with authentication",
-    "redirect_login_edit": "Redirecting to sign-in…"
+    "redirect_login_edit": "Redirecting to sign-in…",
+    "delete_post": "Delete this post? This cannot be undone."
   },
   "hero": {
     "default_slogan": "👋 A maker community to learn and grow together",

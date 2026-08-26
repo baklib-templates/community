@@ -1,0 +1,27 @@
+{% capture delete_dialog_id %}delete-post-{{ page.id }}{% endcapture %}
+{% assign delete_button_class = button_class | default: 'btn2 btn2-ghost inline-flex items-center gap-1.5' %}
+<button
+  type="button"
+  class="{{ delete_button_class }}"
+  onclick="document.getElementById('{{ delete_dialog_id }}').showModal()"
+>
+  {% render 'icon', name: 'x', class: 'size-3.5 shrink-0' %}
+  <span>{{ 'buttons.delete' | t }}</span>
+</button>
+<dialog id="{{ delete_dialog_id }}" class="modal">
+  <div class="modal-box">
+    <h3 class="text-lg font-semibold">{{ 'buttons.delete' | t }}</h3>
+    <p class="py-4 text-base-content/80">{{ 'prompts.delete_post' | t: '确定删除这篇帖子？删除后无法恢复。' }}</p>
+    <div class="modal-action">
+      <form method="dialog">
+        <button type="submit" class="btn2 btn2-ghost">{{ 'buttons.cancel' | t }}</button>
+      </form>
+      {% form_tag 'delete_page', page %}
+        <button type="submit" class="btn2">{{ 'buttons.delete' | t }}</button>
+      {% endform_tag %}
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button type="submit">{{ 'buttons.cancel' | t }}</button>
+  </form>
+</dialog>

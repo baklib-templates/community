@@ -13,7 +13,8 @@
   },
   "prompts": {
     "page_restricted": "本頁面需要授權才可以存取",
-    "redirect_login_edit": "未登入，跳轉至登入頁…"
+    "redirect_login_edit": "未登入，跳轉至登入頁…",
+    "delete_post": "確定刪除這篇帖子？刪除後無法復原。"
   },
   "hero": {
     "default_slogan": "👋 一個共同學習、共同成長的創客社群",

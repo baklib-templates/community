@@ -1,6 +1,6 @@
 <div>
   <div class="mt-5 flex flex-col space-y-5">
-    <div>
+    <div class="pin-card overflow-visible p-4">
       <input value="page" autocomplete="off" type="hidden" name="page[template_name]">
       <input value="" autocomplete="off" type="hidden" name="page[template_style]">
       {% capture page_published_flag %}{% render 'page_published_flag' %}{% endcapture %}
@@ -32,7 +32,7 @@
       {% assign collection_options = site.settings.collection_tags | default: '' | newline_to_br | split: '<br />' %}
       {% assign feature_options = site.settings.feature_tags | default: '' | newline_to_br | split: '<br />' %}
       <div class="grid gap-4 sm:grid-cols-2">
-        <div>
+        <div class="pin-card overflow-visible p-4">
           <label for="page_collection" class="mb-2 inline-flex items-center gap-1.5 font-bold text-base-content">
             {% render 'icon', name: 'folder', class: 'size-4 shrink-0 text-base-content/55' %}
             <span>{{ 'generic.collection' | t }}</span>
@@ -47,7 +47,7 @@
             {% endfor %}
           </select>
         </div>
-        <div>
+        <div class="pin-card overflow-visible p-4">
           <label for="page_feature" class="mb-2 inline-flex items-center gap-1.5 font-bold text-base-content">
             {% render 'icon', name: 'zap', class: 'size-4 shrink-0 text-base-content/55' %}
             <span>{{ 'generic.feature' | t }}</span>
@@ -66,7 +66,7 @@
     {% endif %}
 
     {% if site.settings.is_show_post_form_tags != false %}
-      <div>
+      <div class="pin-card overflow-visible p-4">
         <label class="mb-2 inline-flex items-center gap-1.5 font-bold text-base-content">
           {% render 'icon', name: 'tag', class: 'size-4 shrink-0 text-base-content/55' %}
           <span>{{ 'generic.tags' | t }}</span>

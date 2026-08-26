@@ -13,7 +13,8 @@
   },
   "prompts": {
     "page_restricted": "Cette page nécessite une authentification",
-    "redirect_login_edit": "Redirection vers la connexion…"
+    "redirect_login_edit": "Redirection vers la connexion…",
+    "delete_post": "Supprimer cette publication ? Cette action est irréversible."
   },
   "hero": {
     "default_slogan": "👋 Une communauté de créateurs pour apprendre et progresser",

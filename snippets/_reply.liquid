@@ -124,7 +124,7 @@
               {% render 'icon', name: 'message-square', class: 'size-3.5 shrink-0' %}
               {{ 'generic.reply' | t }}
             </span>
-            {% if current_user.member_id == reply.author.id %}
+            {% if current_user.member_hashid == reply.author.id %}
               {% form_tag 'reply', reply, method: 'delete' %}
                 <input value="destroy_reply_success" autocomplete="off" type="hidden" name="return_template_name">
                 <button type="submit" class="reply-action-btn reply-action-btn--danger">

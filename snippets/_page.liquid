@@ -60,6 +60,21 @@
                         <span>{{ page.comments | roots | size }} {{ 'generic.comments' | t }}</span>
                     </div>
                 </footer>
+                {% if show_owner_actions %}
+                  {% if current_user and page.author.id == current_user.member_hashid %}
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                      <a
+                        href="{{ statics['edit'] }}?page_path={{ page.full_slug }}"
+                        data-turbo="false"
+                        class="btn2 btn2-sm btn2-ghost inline-flex items-center gap-1.5"
+                      >
+                        {% render 'icon', name: 'pencil', class: 'size-3.5 shrink-0' %}
+                        <span>{{ 'buttons.edit' | t }}</span>
+                      </a>
+                      {% render 'delete_page_button', page: page, button_class: 'btn2 btn2-sm btn2-ghost inline-flex items-center gap-1.5' %}
+                    </div>
+                  {% endif %}
+                {% endif %}
             </div>
             <!-- Upvote button -->
             <div class="shrink-0">

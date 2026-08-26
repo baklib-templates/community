@@ -2,7 +2,7 @@
   daisyUI-compatible component styles for Tailwind CSS 3.
   package.json 已依赖 daisyui@5，但本主题构建仍是 TW3 + @tailwind，
   无法使用 @plugin "daisyui"。此处用站点 --color-* / --tw-* 变量实现
-  me.liquid 等页面用到的 tabs / badge / avatar / rounded-box。
+  me.liquid 等页面用到的 tabs / badge / avatar / rounded-box / modal。
 */
 
 :root {
@@ -167,4 +167,74 @@
 /* ---------- rounded-box ---------- */
 .rounded-box {
   border-radius: var(--radius-box);
+}
+
+/* ---------- modal（daisyUI 5 子集，供 <dialog class="modal">） ---------- */
+dialog.modal {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  color: inherit;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+dialog.modal[open] {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: rgb(0 0 0 / 0.4);
+}
+
+dialog.modal::backdrop {
+  display: none;
+}
+
+.modal-box {
+  grid-row-start: 1;
+  grid-column-start: 1;
+  position: relative;
+  z-index: 1;
+  width: 91.6667%;
+  max-width: 32rem;
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+  padding: 1.5rem;
+  border-radius: var(--radius-box);
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+.modal-action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.modal-backdrop {
+  grid-row-start: 1;
+  grid-column-start: 1;
+  place-self: stretch stretch;
+  z-index: 0;
+  display: grid;
+}
+
+.modal-backdrop button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
 }
