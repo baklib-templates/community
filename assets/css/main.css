@@ -6070,6 +6070,8 @@ article.pin-card,
   --bke-content-paragraph-gap: 0.45rem;
   --bke-content-line-height: 1.55;
   line-height: var(--bke-content-line-height);
+  /* TipTap injects `.ProseMirror { white-space: pre-wrap }` when the composer mounts */
+  white-space: normal !important;
 }
 
 .ProseMirror:not([contenteditable="true"]) > :first-child {
@@ -6099,7 +6101,7 @@ article.pin-card,
   div[bke-role="paragraph"] + *,
   * ~ blockquote
 ) {
-  margin-top: 0;
+  margin-top: 0 !important;
 }
 
 .ProseMirror:not([contenteditable="true"]) :is(ol, ul) {
@@ -6192,15 +6194,22 @@ article.pin-card,
   padding: 0;
 }
 
-/* Replies: even tighter for short comments */
+/* Replies: even tighter for short comments.
+   Logged-in pages mount TipTap, which injects global
+   `.ProseMirror { white-space: pre-wrap }` — HTML whitespace in
+   stored reply.body then shows as large top/bottom gaps. */
 
 .reply-content.ProseMirror,
 .reply-content .ProseMirror,
-.reply-content.ProseMirror:not([contenteditable="true"]) {
+.reply-content.ProseMirror:not([contenteditable="true"]),
+.reply-content .ProseMirror:not([contenteditable="true"]) {
   --bke-block-stack-gap: 0.3rem;
   --bke-content-block-gap: 0.3rem;
   line-height: 1.5;
   font-size: 0.9375rem;
+  white-space: normal !important;
+  padding: 0 !important;
+  min-height: 0 !important;
 }
 
 .reply-content.ProseMirror > :first-child,

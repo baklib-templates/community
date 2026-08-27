@@ -4,7 +4,7 @@
   x-cloak
   class="w-full mt-2"
   id="create_reply_{{ parent.id }}_id">
-  <div class="reply-inline-composer rounded-xl border border-base-300 bg-white p-2.5 mt-1.5 shadow-sm">
+  <div class="reply-inline-composer rounded-xl border border-base-300 bg-white p-2 shadow-sm">
     {% render 'community_daily_limit_alert', community_daily_limit_reached: community_daily_limit_reached, daily_limit: daily_limit %}
     {% unless community_daily_limit_reached %}
     {% capture reply_published_flag %}{% render 'reply_published_flag' %}{% endcapture %}

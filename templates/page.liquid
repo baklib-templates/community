@@ -33,13 +33,16 @@
     margin-bottom: 6px !important;
     line-height: 1.3 !important;
   }
-  .community-post-page .post-content.ProseMirror,
-  .community-post-page .reply-content .ProseMirror,
-  .community-post-page .reply-content.ProseMirror {
+  .community-post-page .post-content.ProseMirror:not([contenteditable="true"]),
+  .community-post-page .reply-content .ProseMirror:not([contenteditable="true"]),
+  .community-post-page .reply-content.ProseMirror:not([contenteditable="true"]) {
     --bke-block-stack-gap: 0.4rem !important;
     --bke-content-block-gap: 0.4rem !important;
     line-height: 1.5 !important;
     font-size: 15px !important;
+    white-space: normal !important;
+    padding: 0 !important;
+    min-height: 0 !important;
   }
   .community-post-page .post-content.ProseMirror > *[bke-role],
   .community-post-page .reply-content .ProseMirror > *[bke-role],
@@ -166,7 +169,7 @@
                     <div x-show="posted_feedback == false" @click="posted_feedback=true;feedback_count++" x-cloak>
                       {% form_tag 'feedback', page: page %}
                         <button name="feedback[useful_type]" value="{{ site.settings.feedback_useful_type }}"
-                          class="h-11 w-11 items-center text-center flex flex-col justify-center rounded-2xl border border-base-300 bg-base-200 hover:border-base-content/30 text-base-content/70 shadow-sm">
+                          class="h-11 w-11 items-center text-center flex flex-col justify-center rounded-2xl border border-base-300 bg-base-300 hover:border-base-content/30 text-base-content/70 shadow-sm">
                           <svg class="fill-current mb-0.5" width="12" height="6" xmlns="http://www.w3.org/2000/svg"><path d="m0 6 6-6 6 6z"></path></svg>
                           <span class="text-xs font-semibold" x-text="feedback_count"></span>
                         </button>
@@ -198,7 +201,7 @@
                           alt="" />
                         <div class="text-sm text-base-content/50">
                           <a class="font-semibold text-base-content/80 hover:text-base-content"
-                            href="#0">{{ page.author.name }}</a> · <span>{{ page.created_at | date: "%Y-%m-%d %H:%M" }}</span> · <span>{{ page.comments | size }} {{ 'generic.comments' | t}}</span>
+                            href="#0">{{ page.author.name }}</a> · <span>{{ page.created_at | date: "%Y-%m-%d %H:%M" }}</span> · <span>{{ page.comments | size }} {{ 'generic.comments' | t}}</span> · <span>{{ page.visits_count | default: 0 }} {{ 'generic.visit' | t }}</span>
                         </div>
                       </div>
                     </header>
