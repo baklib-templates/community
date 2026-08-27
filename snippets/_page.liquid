@@ -59,6 +59,10 @@
                         class="flex items-center after:block after:content-['·'] last:after:content-[''] after:text-sm after:text-base-content/40 after:px-2">
                         <span>{{ page.comments | roots | size }} {{ 'generic.comments' | t }}</span>
                     </div>
+                    <div
+                        class="flex items-center after:block after:content-['·'] last:after:content-[''] after:text-sm after:text-base-content/40 after:px-2">
+                        <span>{{ page.visits_count | default: 0 }} {{ 'generic.visit' | t }}</span>
+                    </div>
                 </footer>
                 {% if show_owner_actions %}
                   {% if current_user and page.author.id == current_user.member_hashid %}
