@@ -1,0 +1,109 @@
+site:
+  favicon: "images/thumbnail.png"
+  settings:
+    logo_url: "images/logo.png"
+    slogan: "开发者交流社区"
+    is_allow_published: false
+    is_allow_reply_published: true
+    feature_tags: |
+      快速开始
+      接口集成
+      最佳实践
+      版本更新
+    collection_tags: |
+      技术问答
+      问题排查
+      官方公告
+      功能建议
+    header_menu: |
+      首页[/
+      合集[/s/tags
+    copyright_info: "由 Baklib 社区提供支持"
+    lucide_icons: |
+      message-square
+      code
+      terminal
+      webhook
+      bell
+      sparkles
+      help-circle
+      zap
+pages:
+  name: "社区"
+  slug: "index"
+  template_name: "index"
+  template_style: "forum"
+  settings:
+    slogan: "开发者交流社区"
+    description: "讨论集成方案、排查技术问题、提出功能建议，和产品团队直接交流。"
+    hero_image_url: "images/hero.png"
+  children:
+    - name: "欢迎来到开发者社区"
+      slug: "welcome"
+      template_name: "page"
+      settings:
+        title: "欢迎来到开发者社区"
+        icon: "message-square"
+        collection: "官方公告"
+        feature: "快速开始"
+        is_recommend: true
+        content: |
+          <p>欢迎！这里讨论产品集成、接口使用和二次开发。提问前可以先搜索，很多问题已经有答案。</p>
+          <p>发帖时请注明使用的版本和开发语言，方便大家帮你定位问题。</p>
+    - name: "提问模板：如何描述技术问题"
+      slug: "question-template"
+      template_name: "page"
+      settings:
+        title: "提问模板：如何描述技术问题"
+        icon: "help-circle"
+        collection: "技术问答"
+        feature: "快速开始"
+        content: |
+          <ol>
+            <li>目标：你想实现什么。</li>
+            <li>环境：产品版本、开发语言和运行环境。</li>
+            <li>现象：报错信息或实际结果，请隐藏密钥等敏感信息。</li>
+            <li>尝试：已经做过哪些排查。</li>
+          </ol>
+    - name: "接口调用返回无权限怎么办？"
+      slug: "api-permission-denied"
+      template_name: "page"
+      settings:
+        title: "接口调用返回无权限怎么办？"
+        icon: "terminal"
+        collection: "问题排查"
+        feature: "接口集成"
+        content: |
+          <p><strong>问题：</strong>调用接口时返回无权限。</p>
+          <p><strong>排查：</strong>确认访问凭证是否有效、是否拥有对应资源的权限，以及请求是否发到了正确的工作空间。具体错误说明请以产品开发者文档为准。</p>
+    - name: "如何接收事件通知"
+      slug: "webhooks"
+      template_name: "page"
+      settings:
+        title: "如何接收事件通知"
+        icon: "webhook"
+        collection: "技术问答"
+        feature: "接口集成"
+        content: |
+          <p>可以通过事件通知把业务变化推送到自己的系统。接收端需要能被公网访问，并及时返回成功响应。</p>
+          <p>欢迎在回复里分享你的接入经验。</p>
+    - name: "功能建议征集"
+      slug: "feature-requests"
+      template_name: "page"
+      settings:
+        title: "功能建议征集"
+        icon: "sparkles"
+        collection: "功能建议"
+        feature: "最佳实践"
+        content: |
+          <p>希望产品增加什么能力？请在回复里写下使用场景和期望效果，产品团队会定期整理反馈。</p>
+    - name: "版本更新说明"
+      slug: "release-notes"
+      template_name: "page"
+      settings:
+        title: "版本更新说明"
+        icon: "bell"
+        collection: "官方公告"
+        feature: "版本更新"
+        content: |
+          <p>这里发布新版本的功能和改进说明。示例帖子，版本号和日期请在发布时补充。</p>

@@ -1,0 +1,106 @@
+site:
+  favicon: "images/thumbnail.png"
+  settings:
+    logo_url: "images/logo.png"
+    slogan: "一起学习，共同进步"
+    is_allow_published: false
+    is_allow_reply_published: true
+    feature_tags: |
+      入门必读
+      学习方法
+      作业讨论
+      活动通知
+    collection_tags: |
+      课程答疑
+      学习打卡
+      官方公告
+      经验分享
+    header_menu: |
+      首页[/
+      合集[/s/tags
+    copyright_info: "由 Baklib 社区提供支持"
+    lucide_icons: |
+      message-square
+      book-open
+      help-circle
+      calendar
+      bell
+      sparkles
+      star
+      users
+pages:
+  name: "社区"
+  slug: "index"
+  template_name: "index"
+  template_style: "forum"
+  settings:
+    slogan: "一起学习，共同进步"
+    description: "课程答疑、学习打卡、经验分享，和同学、老师一起交流。"
+    hero_image_url: "images/hero.png"
+  children:
+    - name: "欢迎加入学习社区"
+      slug: "welcome"
+      template_name: "page"
+      settings:
+        title: "欢迎加入学习社区"
+        icon: "message-square"
+        collection: "官方公告"
+        feature: "入门必读"
+        is_recommend: true
+        content: |
+          <p>欢迎！这里是学员交流的地方。课程中有不懂的地方可以随时提问，也欢迎分享自己的学习心得。</p>
+          <p>先在本帖回复，介绍一下你的学习目标吧。</p>
+    - name: "社区公约"
+      slug: "rules"
+      template_name: "page"
+      settings:
+        title: "社区公约"
+        icon: "book-open"
+        collection: "官方公告"
+        feature: "入门必读"
+        content: |
+          <ul>
+            <li>友善交流，耐心回答同学的问题。</li>
+            <li>分享作业思路，不直接发布答案。</li>
+            <li>不发布广告和与学习无关的内容。</li>
+          </ul>
+    - name: "课程答疑：怎样提问更容易得到解答"
+      slug: "how-to-ask"
+      template_name: "page"
+      settings:
+        title: "课程答疑：怎样提问更容易得到解答"
+        icon: "help-circle"
+        collection: "课程答疑"
+        feature: "学习方法"
+        content: |
+          <p>提问时写清楚是哪一课、哪个知识点，说明你的理解和卡住的地方，附上截图会更清楚。</p>
+    - name: "每日学习打卡"
+      slug: "daily-check-in"
+      template_name: "page"
+      settings:
+        title: "每日学习打卡"
+        icon: "calendar"
+        collection: "学习打卡"
+        feature: "学习方法"
+        content: |
+          <p>每天在本帖回复今天学了什么、有什么收获，坚持下来会看到明显进步。</p>
+    - name: "分享：我的学习方法"
+      slug: "study-tips"
+      template_name: "page"
+      settings:
+        title: "分享：我的学习方法"
+        icon: "sparkles"
+        collection: "经验分享"
+        feature: "学习方法"
+        content: |
+          <p>这是一篇学习经验分享示例。可以介绍你的学习计划、做笔记的方法和复习技巧。</p>
+    - name: "线上交流活动通知"
+      slug: "events"
+      template_name: "page"
+      settings:
+        title: "线上交流活动通知"
+        icon: "bell"
+        collection: "官方公告"
+        feature: "活动通知"
+        content: |
+          <p>活动时间：待定。活动形式和报名方式会在本帖更新，欢迎关注。</p>

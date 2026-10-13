@@ -1,0 +1,113 @@
+site:
+  favicon: "images/thumbnail.png"
+  settings:
+    logo_url: "images/logo.png"
+    slogan: "用户互助，经验共享"
+    is_allow_published: false
+    is_allow_reply_published: true
+    feature_tags: |
+      新手入门
+      使用技巧
+      最佳实践
+      产品动态
+    collection_tags: |
+      使用问答
+      问题排查
+      官方公告
+      经验分享
+    header_menu: |
+      首页[/
+      合集[/s/tags
+    copyright_info: "由 Baklib 社区提供支持"
+    lucide_icons: |
+      message-square
+      book-open
+      help-circle
+      bell
+      sparkles
+      settings
+      users
+pages:
+  name: "社区"
+  slug: "index"
+  template_name: "index"
+  template_style: "forum"
+  settings:
+    slogan: "用户互助，经验共享"
+    description: "提出问题、分享经验，和其他用户一起把产品用得更好。"
+    hero_image_url: "images/hero.png"
+  children:
+    - name: "欢迎来到用户社区"
+      slug: "welcome"
+      template_name: "page"
+      settings:
+        title: "欢迎来到用户社区"
+        icon: "message-square"
+        collection: "官方公告"
+        feature: "新手入门"
+        is_recommend: true
+        content: |
+          <p>欢迎加入！这里是产品用户交流的地方，你可以提出使用中遇到的问题，也可以分享自己的经验。</p>
+          <p>第一次来？建议先阅读《社区规则》和《如何提一个好问题》，然后在下面回复做个自我介绍。</p>
+    - name: "社区规则"
+      slug: "rules"
+      template_name: "page"
+      settings:
+        title: "社区规则"
+        icon: "book-open"
+        collection: "官方公告"
+        feature: "新手入门"
+        content: |
+          <ul>
+            <li>友善交流，尊重每一位成员。</li>
+            <li>发帖前先搜索，避免重复提问。</li>
+            <li>不发布广告、个人联系方式和与产品无关的内容。</li>
+          </ul>
+          <p>违反规则的内容会被管理员隐藏。</p>
+    - name: "如何提一个好问题"
+      slug: "how-to-ask"
+      template_name: "page"
+      settings:
+        title: "如何提一个好问题"
+        icon: "help-circle"
+        collection: "使用问答"
+        feature: "新手入门"
+        content: |
+          <p>一个好问题能更快得到回答：</p>
+          <ol>
+            <li>标题写清楚遇到了什么问题。</li>
+            <li>正文说明你想做什么、做了哪些操作、看到了什么结果。</li>
+            <li>附上截图，隐藏敏感信息。</li>
+          </ol>
+    - name: "登录时提示账号不存在怎么办？"
+      slug: "login-account-missing"
+      template_name: "page"
+      settings:
+        title: "登录时提示账号不存在怎么办？"
+        icon: "settings"
+        collection: "问题排查"
+        feature: "使用技巧"
+        content: |
+          <p><strong>问题：</strong>输入手机号登录时提示账号不存在。</p>
+          <p><strong>解答：</strong>请确认使用的是注册时的手机号或邮箱；如果是团队成员，请联系管理员确认是否已被邀请。仍然无法解决时，欢迎在本帖回复。</p>
+    - name: "分享：我们团队的使用经验"
+      slug: "team-experience"
+      template_name: "page"
+      settings:
+        title: "分享：我们团队的使用经验"
+        icon: "sparkles"
+        collection: "经验分享"
+        feature: "最佳实践"
+        content: |
+          <p>这是一篇经验分享示例。可以介绍你的团队如何使用产品、解决了什么问题、有哪些小技巧。</p>
+          <p>欢迎更多用户在回复里分享自己的做法。</p>
+    - name: "产品更新说明"
+      slug: "product-updates"
+      template_name: "page"
+      settings:
+        title: "产品更新说明"
+        icon: "bell"
+        collection: "官方公告"
+        feature: "产品动态"
+        content: |
+          <p>这里会发布产品的新功能和改进说明。对新功能有建议，欢迎在本帖回复。</p>
