@@ -147,6 +147,17 @@
         "label": "是否開啟debug提示",
         "info": "請僅在配寘階段開啟此選項； 開啟後在訪問前端網站時若未正確配寘微信分享將自動提示錯誤資訊"
       }
+    },
+    "ai_chat": {
+      "title": "AI 搜尋",
+      "enable_ai_chat_search": {
+        "label": "在搜尋頁顯示 AI 回答",
+        "info": "網站已開通 AI 搜尋時，搜尋頁會依關鍵字直接作答。取消勾選後只保留關鍵字結果。"
+      },
+      "ai_search_completed_text": {
+        "label": "AI 回答結束語",
+        "info": "回答結束後附加的一句話。留空則使用預設結束語。"
+      }
     }
   },
   "lucide_icons": {

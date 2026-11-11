@@ -147,6 +147,17 @@
         "label": "是否开启debug提示",
         "info": "请仅在配置阶段开启此选项；开启后在访问前端站点时若未正确配置微信分享将自动提示错误信息"
       }
+    },
+    "ai_chat": {
+      "title": "AI 搜索",
+      "enable_ai_chat_search": {
+        "label": "在搜索页显示 AI 回答",
+        "info": "站点已开通 AI 搜索时，搜索页会根据关键词直接作答。取消勾选后只保留关键词结果。"
+      },
+      "ai_search_completed_text": {
+        "label": "AI 回答结束语",
+        "info": "回答结束后附加的一句话。留空则使用默认结束语。"
+      }
     }
   },
   "lucide_icons": {

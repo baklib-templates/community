@@ -1,0 +1,16 @@
+apply: site_pages
+page_template: page
+ask_path: -/search
+arrangements:
+  - key: original
+    title: 按原目录
+    description: 按网址路径或文件夹保留原来的层级。
+    rule: original
+  - key: boards
+    title: 每个顶层目录一个版块
+    description: 每个顶层目录成为一个版块，里面是帖子。
+    rule: top_folder
+  - key: flat
+    title: 先平铺成帖子
+    description: 先都放在首页下，之后再归到版块。
+    rule: flat

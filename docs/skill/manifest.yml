@@ -1,33 +1,136 @@
 skill:
-  version: 1
+  version: 2
   preset: community
   writer: site_pages
-  summary: "用户社区：首页列出帖子，按合集和主题分类，用户登录后可以发帖、回复和点赞。"
+  summary: 真实成员发布帖子、回复和投票。
   home:
     template: index.forum
-    hero_fields: [slogan, description]
+    hero_fields:
+    - slogan
+    - description
     slots: 0
   navigation:
     header_menu: false
     footer_menu: false
-  site_fields: []
+  site_fields:
+  - logo_url
+  - default_avatar
+  - daily_post_reply_limit
+  - feedback_useful_type
+  - copyright_info
+  - copyright_link_url
+  - beian_number
+  - beian_url
+  - feature_tags
+  - collection_tags
+  - is_show_collection_feature_tags
+  - is_show_post_form_tags
+  - is_show_sidebar_stats
+  - sidebar_stats_articles_label
+  - sidebar_stats_qa_label
+  - sidebar_stats_members_label
+  - header_menu
+  - is_show_lucide_icons
+  - lucide_icons
+  - enable_ai_chat_search
+  - ai_search_completed_text
   page_types:
-    - template: page
-      role: "帖子：官方公告、使用问答、经验分享"
-      writable: [title, content]
+  - template: create_answer_reply_success_discourse_turbo_stream
+    role: create_answer_reply_success_discourse_turbo_stream
+    writable: []
+  - template: create_answer_reply_success_turbo_stream
+    role: create_answer_reply_success_turbo_stream
+    writable: []
+  - template: create_post_error_turbo_stream
+    role: create_post_error_turbo_stream
+    writable: []
+  - template: create_reply_success_discourse_turbo_stream
+    role: create_reply_success_discourse_turbo_stream
+    writable: []
+  - template: create_reply_success_turbo_stream
+    role: create_reply_success_turbo_stream
+    writable: []
+  - template: destroy_reply_success_turbo_stream
+    role: destroy_reply_success_turbo_stream
+    writable: []
+  - template: feedback_error_turbo_stream
+    role: feedback_error_turbo_stream
+    writable: []
+  - template: feedback_success_turbo_stream
+    role: feedback_success_turbo_stream
+    writable: []
+  - template: feedback_turbo_stream
+    role: feedback_turbo_stream
+    writable: []
+  - template: index.forum
+    role: index.forum
+    writable:
+    - slogan
+    - description
+    - tags
+    - hero_image_url
+    - hero_cta_image_url
+    - text_color
+    - bg_color
+  - template: index
+    role: index
+    writable:
+    - slogan
+    - description
+    - tags
+    - hero_image_url
+    - hero_cta_image_url
+    - text_color
+    - bg_color
+  - template: page
+    role: page
+    writable:
+    - title
+    - icon
+    - content
+    - collection
+    - feature
+    - tags
+    - is_recommend
+    - pinned
+  - template: page.two
+    role: page.two
+    writable:
+    - title
+    - icon
+    - content
+    - collection
+    - feature
+    - tags
+    - is_recommend
+    - pinned
+  - template: search
+    role: search
+    writable: []
+  - template: tag
+    role: tag
+    writable: []
+  - template: toast_error_turbo_stream
+    role: toast_error_turbo_stream
+    writable: []
   limits:
-    channels: 0
-    pages: 12
-  industries:
-    - key: general
-      label: "产品用户社区"
-      seed: seeds/industries/general.yml
-      keywords: []
-    - key: software
-      label: "软件开发者社区"
-      seed: seeds/industries/software.yml
-      keywords: [软件, SaaS, saas, 平台, App, 应用, 开发者, 接口, API, 插件, 开源, software]
-    - key: education
-      label: "学习交流社区"
-      seed: seeds/industries/education.yml
-      keywords: [学习, 课程, 培训, 学员, 教育, 老师, 考试, 训练营, 读书, education]
+    channels: 20
+    pages: 100
+  industries: []
+  content_model:
+    hierarchy:
+    - page
+    body_field: content
+    default_access: public
+    source_of_truth: members
+    boundaries:
+    - 不伪造成员、帖子、回复或赞同数
+  customization:
+    mode: organization_candidate
+    protected:
+    - content_model
+    - source_references
+    - permissions
+    - identity
+    - forms
+    - dam_references

@@ -147,6 +147,17 @@
         "label": "Activer les invites de debug ?",
         "info": "À activer uniquement pendant la configuration ; en cas d’activation, des messages d’erreur seront affichés si le partage WeChat n’est pas correctement configuré."
       }
+    },
+    "ai_chat": {
+      "title": "Recherche IA",
+      "enable_ai_chat_search": {
+        "label": "Afficher les réponses IA sur la page de recherche",
+        "info": "Si la recherche IA est activée pour le site, la page de recherche répond à partir de la requête. Décochez pour ne garder que les résultats par mot-clé."
+      },
+      "ai_search_completed_text": {
+        "label": "Phrase de fin des réponses IA",
+        "info": "Une phrase ajoutée après la réponse. Laissez vide pour utiliser la phrase par défaut."
+      }
     }
   },
   "lucide_icons": {

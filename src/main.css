@@ -484,3 +484,54 @@ article.pin-card,
   scroll-padding-inline: 1rem;
 }
 
+.ai-chat-status {
+  min-height: 1.65em;
+}
+
+.chat-message {
+  @apply text-sm leading-relaxed text-base-content;
+}
+
+.chat-message h1,
+.chat-message h2,
+.chat-message h3,
+.chat-message h4 {
+  @apply mb-2 mt-3 font-semibold text-base-content;
+}
+
+.chat-message p {
+  @apply my-2;
+}
+
+.chat-message ul {
+  @apply my-2 ml-5 list-disc;
+}
+
+.chat-message ol {
+  @apply my-2 ml-5 list-decimal;
+}
+
+.chat-message a {
+  @apply text-primary;
+}
+
+.chat-message a:hover {
+  @apply underline;
+}
+
+.chat-message blockquote {
+  @apply my-3 border-l-4 border-base-300 pl-3 text-base-content/80;
+}
+
+.chat-message pre {
+  @apply my-3 overflow-x-auto rounded-lg bg-base-200 p-3;
+}
+
+.chat-message code {
+  @apply rounded bg-base-200 px-1.5 py-0.5 font-mono text-xs;
+}
+
+.chat-message pre code {
+  @apply bg-transparent p-0 text-sm;
+}
+

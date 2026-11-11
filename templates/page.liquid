@@ -308,6 +308,56 @@
     "description": "t:settings_schema.community_templates.page_detail_description",
     "thumb_url": "images/theme/${lang}/page.png",
     "sub_page_templates": ["page"],
+    "context_schema": {
+      "key": "community",
+      "label": "社区讨论",
+      "version": 1,
+      "content_types": [
+        {
+          "key": "post",
+          "label": "帖子",
+          "templates": [
+            "page"
+          ],
+          "fields": [
+            {
+              "key": "topics",
+              "label": "讨论主题",
+              "type": "tags",
+              "policy": "ai_auto"
+            },
+            {
+              "key": "summary",
+              "label": "帖子摘要",
+              "type": "textarea",
+              "policy": "ai_suggest"
+            },
+            {
+              "key": "question",
+              "label": "待解决的问题",
+              "type": "textarea",
+              "policy": "ai_suggest"
+            }
+          ],
+          "relations": [
+            {
+              "type": "related_to",
+              "label": "相关讨论",
+              "inverse": "related_to",
+              "cardinality": "many",
+              "policy": "suggest"
+            },
+            {
+              "type": "duplicates",
+              "label": "重复问题",
+              "inverse": "duplicates",
+              "cardinality": "many",
+              "policy": "review"
+            }
+          ]
+        }
+      ]
+    },
     "settings": [
       {
         "id": "title",

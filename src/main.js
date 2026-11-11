@@ -29,6 +29,8 @@ import ColorPickerController from "./controllers/color_picker_controller"
 //更多菜单
 import MoreMenuController from "./controllers/more_menu_controller"
 import ReportAbuseFeedbackController from "./controllers/report_abuse_feedback_controller"
+import AiSearchCompletionController from "./controllers/ai_search_completion_controller"
+import MarkdownController from "./controllers/markdown_controller"
 
 window.Turbo = Turbo
 window.copyToClipboard = copyToClipboard
@@ -82,4 +84,6 @@ application.register("smart-foreground-color", SmartForegroundColorController)
 application.register("color-picker", ColorPickerController)
 application.register("more-menu", MoreMenuController)
 application.register("report-abuse-feedback", ReportAbuseFeedbackController)
+application.register("ai-search", AiSearchCompletionController)
+application.register("markdown", MarkdownController)
 

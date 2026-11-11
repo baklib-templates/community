@@ -2,7 +2,20 @@
 
 [English readme（主文档）](./README.md)
 
-现代化的问答社区模板，对标 **Discourse**（论坛布局、时间线、侧栏）、**Reddit**（线性列表与帖子流）及 **Stack Overflow** 类结构化问答场景。提供完整的帖子发布、多层级回复、标签分类、集合管理、时间线展示等功能，适用于知识库、FAQ、技术支持、社区讨论等场景。
+这是问答和讨论站。一篇帖子是一个页面，回复挂在这页上。适合社区、技术支持和需要发帖回复的场合。不适合产品文档，也不适合企业官网。
+
+要知道结构、字段和怎么用，按顺序读 `docs/`。下面的更新日志和视觉说明不能代替内容模型。
+
+| 文件 | 读它是为了 |
+| --- | --- |
+| [docs/README.md](docs/README.md) | 分册目录 |
+| [docs/overview.md](docs/overview.md) | 是什么、什么场合用 |
+| [docs/structure.md](docs/structure.md) | 两种布局和帖子放哪 |
+| [docs/schema.md](docs/schema.md) | 字段 id，以及能不能改 |
+| [docs/usage.md](docs/usage.md) | 建站后怎么配 |
+| [docs/activation.yml](docs/activation.yml) | 快速开始的编排配方 |
+
+颜色和组件见 [DESIGN.md](DESIGN.md)，那不是必读的内容说明。
 
 **教程**： https://help.baklib.cn/themes/community/question  
 
@@ -96,13 +109,7 @@
 
 ## 使用说明
 
-1. 在 Baklib 后台选择此模板（Community）
-2. 配置站点设置（LOGO、默认头像、**帖子/评论审核模式**等）。版主前台账号请使用带部门的组织用户，以便发帖/回复免审与日限额豁免一致。
-3. 设置集合标签与功能标签（用于帖子分类）
-4. 在页面管理中为首页与帖子选择 Reddit 或 Discourse 对应模板
-5. 可通过导航菜单链接至 `/s/about` 查看模板说明与操作教程；登录用户通过顶栏「我的社区」进入 `/s/me`
-
-前台文案位于 `locales/`（含 zh-CN、en、de、fr、ja）；后台编辑器中的分区与模板字段标签通过 `locales/*.schema.json` 中的 `settings_schema.community*`、`community_templates*` 多语言维护。`seeds/` 初始化数据默认为英文站点语言与英文示例内容。
+建站、选布局和导入落点见 [docs/usage.md](docs/usage.md)。示例数据在 `seeds/`，编排配方在 `docs/activation.yml`。
 
 ---
 

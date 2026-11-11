@@ -29,6 +29,15 @@
       {% endif %}
     </div>
 
+    {% assign search_keywords = search.keywords | strip %}
+    {% if search_keywords == blank %}
+      {% assign search_keywords = params.q | strip %}
+    {% endif %}
+    {% capture show_ai_chat_flag %}{% render 'ai_chat_enabled' %}{% endcapture %}
+    {% if search_keywords != blank and show_ai_chat_flag != blank %}
+      {% render 'search_ai_answer', question: search_keywords %}
+    {% endif %}
+
     {% if search.keywords or search.tag %}
       <ul class="mt-4 overflow-hidden list-none bg-base-200 rounded-xl border border-base-300 divide-y divide-base-300">
         {% paginate_tag search.extends, as: 'extends' %}

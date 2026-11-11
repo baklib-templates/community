@@ -147,6 +147,17 @@
         "label": "Do you want to enable debug prompt",
         "info": "Please only enable this option during the configuration phase; If WeChat sharing is not configured correctly when accessing the front-end site after activation, an error message will be automatically prompted"
       }
+    },
+    "ai_chat": {
+      "title": "AI search",
+      "enable_ai_chat_search": {
+        "label": "Show AI answers on the search page",
+        "info": "When AI search is enabled for the site, the search page answers from the query. Uncheck to keep keyword results only."
+      },
+      "ai_search_completed_text": {
+        "label": "Closing line for AI answers",
+        "info": "A sentence appended after the answer. Leave blank to use the default."
+      }
     }
   },
   "lucide_icons": {

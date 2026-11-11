@@ -1,6 +1,17 @@
 # Baklib Community (Question) Theme
 
-A modern Q&A and discussion theme whose layouts are easy to map to familiar products: **Discourse**-style forum chrome (sidebar navigation, timeline), **Reddit**-style linear feeds, and **Stack Overflow**–style structured threads. Use it for knowledge bases, FAQs, technical support, and community discussions.
+This is a discussion site. A post is a page, and replies stay on that page. Use it for communities and support forums. Do not use it for product documentation or a company website.
+
+The content model is documented in Chinese under `docs/`. Read that before the changelog below. Visual rules stay in [DESIGN.md](DESIGN.md) and are not required to understand where content goes.
+
+| File | Read it to learn |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Index of the docs |
+| [docs/overview.md](docs/overview.md) | What it is, and when to use it |
+| [docs/structure.md](docs/structure.md) | The two layouts, and where posts go |
+| [docs/schema.md](docs/schema.md) | Field ids, and which ones are writable |
+| [docs/usage.md](docs/usage.md) | How to set the site up |
+| [docs/activation.yml](docs/activation.yml) | Get-started arrangement recipe |
 
 **Docs (ZH):** See [README.zh-CN.md](README.zh-CN.md) for the Chinese readme.
 
@@ -104,22 +115,9 @@ Comments
 
 ---
 
-## Templates & static routes
+## Templates
 
-
-| Resource                            | Role                                  |
-| ----------------------------------- | ------------------------------------- |
-| `statics/about.liquid`              | About / onboarding copy at `/s/about` |
-| `index.liquid`                      | Home — list layout                    |
-| `index.forum.liquid`                | Home — forum layout                   |
-| `page.liquid`                       | Topic — Reddit-style                  |
-| `page.two.liquid`                   | Topic — Discourse-style               |
-| `templates/tag.liquid`              | Tag landing                           |
-| `templates/search.liquid`           | Search results                        |
-| `statics/tag.liquid`, `tags.liquid` | Filter/browse by collection & feature |
-
-
-Notable snippets: `_page.liquid`, `_reply.liquid`, `_reply_discourse.liquid`, `_post_timeline.liquid`, `_related_topics.liquid`, `_sidebar_discourse_nav.liquid`.
+Page templates, the two layouts, and fields are in [docs/structure.md](docs/structure.md) and [docs/schema.md](docs/schema.md).
 
 ---
 
@@ -132,13 +130,7 @@ Notable snippets: `_page.liquid`, `_reply.liquid`, `_reply_discourse.liquid`, `_
 
 ## Getting started
 
-1. Install the theme in Baklib and create a site.
-2. Configure appearance: logo, default avatar, **post/reply moderation**, feedback emoji, copyright, header/footer HTML.
-3. Define **collection tags** and **feature tags** under theme settings if you use those facets.
-4. Set **home** and **topic** templates to either Reddit-style or Discourse-style variants.
-5. Optional: open `/s/about` (link it from **Settings → header menu**, e.g. `About[/s/about`) for operator-facing copy.
-
-User-visible strings are centralized under `locales/` (`zh-CN`, `en`, `de`, `fr`, `ja`). Editor labels for this theme use `t:settings_schema.community*` and `t:settings_schema.community_templates*` keys in the `*.schema.json` files. Theme seeds default to English (`seeds/`).
+Setup, layout pairing, and where imported posts go are in [docs/usage.md](docs/usage.md). Sample data stays in `seeds/`. The get-started recipe is [docs/activation.yml](docs/activation.yml).
 
 ---
 

@@ -1,0 +1,92 @@
+{% comment %}
+  搜索页顶部的 AI 回答。打开页面后用搜索词提问，答案流式出现在结果列表上方。
+  参数：question
+{% endcomment %}
+{% assign ai_reading_text = "ai.reading" | t: "正在阅读帖子…" | presence %}
+{% assign ai_thinking_text = "ai.thinking_status" | t: "AI 正在思考..." %}
+{% assign ai_network_error = "ai.network_error" | t: "网络错误，请重试" | presence %}
+{% assign ai_timeout_error = "ai.timeout_error" | t: "响应超时，请重试" | presence %}
+{% assign ai_copy_success = "ai.copy_success" | t: "已复制" | presence %}
+{% assign ai_copy_error = "ai.copy_error" | t: "复制失败" | presence %}
+{% assign ai_completed_text = site.settings.ai_search_completed_text | presence %}
+{% unless ai_completed_text %}
+  {% assign ai_completed_text = "ai.completed" | t: "AI 回答完毕." | presence %}
+{% endunless %}
+
+<section
+  class="mt-4 rounded-xl border border-base-300 bg-base-100 px-4 py-4 shadow-sm"
+  data-controller="ai-search"
+  data-ai-search-url-value="{{ site.index_path }}-/ai-search-completion"
+  data-ai-search-chats-url-value="{{ site.index_path }}-/ai_chats"
+  data-ai-search-timeout-value="60"
+  data-ai-search-auto-submit-value="true"
+  data-ai-search-message-value="{{ question | escape }}"
+  data-ai-search-messages-value='{"thinking":"{{ ai_thinking_text | escape }}","reading":"{{ ai_reading_text | escape }}","thinking_status":"{{ ai_thinking_text | escape }}","completed":"{{ ai_completed_text | escape }}","network_error":"{{ ai_network_error | escape }}","timeout_error":"{{ ai_timeout_error | escape }}","copy_success":"{{ ai_copy_success | escape }}","copy_error":"{{ ai_copy_error | escape }}"}'
+  data-ai-search-query-value='{"path":"{{ site.index_path | escape }}"}'
+>
+  <h2 class="mb-3 flex items-center gap-2 text-sm font-semibold text-base-content">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-primary" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+    {{ "templates.search.ai_answer" | t: "AI 回答" }}
+  </h2>
+
+  <div data-ai-search-target="messagesScroll" data-ai-search-variant="search">
+    <div class="style-one-ai-empty-hint px-1 py-2 text-sm leading-relaxed text-base-content/50">
+      {{ "ai.disclaimer" | t: "内容由 AI 生成，可能存在错误，请自行核实。" }}
+    </div>
+    <div
+      data-ai-search-target="messages"
+      class="flex flex-col gap-3"
+      aria-live="polite"
+      aria-relevant="additions"
+    ></div>
+  </div>
+
+  <template data-ai-search-target="userMessageTemplate">
+    <div class="ai-chat-user-round hidden"><p class="ai-user-message"></p></div>
+  </template>
+
+  <template data-ai-search-target="statusMessageTemplate">
+    <div class="ai-chat-status flex items-center gap-2 text-sm leading-relaxed text-base-content/60" role="status" aria-live="polite">
+      <svg class="size-3.5 shrink-0 animate-spin text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+      <span class="ai-chat-status-text"></span>
+    </div>
+  </template>
+
+  <template data-ai-search-target="assistantMessageTemplate">
+    <div class="ai-chat-assistant-round flex flex-col gap-1">
+      <div class="w-full rounded-lg border border-base-300 bg-base-200/40 px-4 py-3" data-controller="markdown">
+        <pre class="hidden" data-markdown-target="content"></pre>
+        <div class="chat-message max-w-none break-words text-base-content" data-markdown-target="renderedContent"></div>
+      </div>
+      <div class="ai-message-actions hidden items-center gap-1">
+        <button
+          class="inline-flex size-8 items-center justify-center rounded-lg text-base-content/60 hover:bg-base-200 hover:text-base-content"
+          type="button"
+          data-action="click->ai-search#copyResponse"
+          aria-label="{{ "snippets.ai.copy_response" | t: "复制回答" }}"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </button>
+        <button
+          class="inline-flex size-8 items-center justify-center rounded-lg text-base-content/60 hover:bg-base-200 hover:text-base-content"
+          type="button"
+          data-action="click->ai-search#retryLastResponse"
+          aria-label="{{ 'snippets.ai.retry_response' | t: '重新生成' }}"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <button
+    type="button"
+    class="inline-flex size-8 hidden shrink-0 items-center justify-center rounded-lg text-base-content/60 hover:bg-base-200 hover:text-base-content"
+    data-ai-search-target="retryButton"
+    data-action="click->ai-search#retryFromButton"
+    aria-label="{{ 'snippets.ai.retry_response' | t: '重新生成' }}"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+  </button>
+  <div data-ai-search-target="error" class="hidden text-error"></div>
+</section>

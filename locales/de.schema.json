@@ -147,6 +147,17 @@
         "label": "Debug-Hinweise aktivieren?",
         "info": "Bitte nur während der Konfigurationsphase aktivieren; bei aktivierter Debug-Anzeige werden Konfigurationsfehler beim Aufruf der Seite gemeldet."
       }
+    },
+    "ai_chat": {
+      "title": "KI-Suche",
+      "enable_ai_chat_search": {
+        "label": "KI-Antworten auf der Suchseite anzeigen",
+        "info": "Wenn die KI-Suche für die Website aktiv ist, beantwortet die Suchseite die Anfrage. Deaktivieren, um nur Stichworttreffer zu zeigen."
+      },
+      "ai_search_completed_text": {
+        "label": "Schlusstext der KI-Antwort",
+        "info": "Ein Satz nach der Antwort. Leer lassen, um den Standardtext zu verwenden."
+      }
     }
   },
   "lucide_icons": {
