@@ -1,24 +1,24 @@
 <header class="sticky top-0 z-50 w-full bg-base-200/90 backdrop-blur-md border-b border-base-300" id="edit-info-bar-container">
     <div class="px-4 mx-auto max-w-7xl sm:px-6">
-        <div class="flex items-center justify-between h-16">
+        <div class="flex items-center justify-between h-16 gap-2">
             <!-- Site branding -->
-            <div class="mr-4 shrink-0">
+            <div class="mr-2 min-w-0 flex-1 md:flex-none">
                 {% if site.settings.logo_url %}
-                    <a class="flex items-center gap-2 group" href="/" aria-label="{{ site.name }}">
+                    <a class="flex min-w-0 items-center gap-2 group" href="/" aria-label="{{ site.name }}">
                         {% assign logo = 'images/demo/logo.svg' | asset_url %}
-                        <img src="{{ site.settings.logo_url | default: site.favicon_url | default: logo }}" class="w-auto h-8 rounded-2xl" alt="{{ site.name }}" />
-                        <span class="text-lg md:text-xl font-bold tracking-tight text-base-content">{{ site.name }}</span>
+                        <img src="{{ site.settings.logo_url | default: site.favicon_url | default: logo }}" class="w-auto h-8 shrink-0 rounded-2xl" alt="{{ site.name }}" />
+                        <span class="min-w-0 truncate text-lg md:text-xl font-bold tracking-tight text-base-content">{{ site.name }}</span>
                     </a>
                 {% else %}
-                    <a class="flex items-center gap-2 group" href="/" aria-label="{{ site.name }}">
+                    <a class="flex min-w-0 items-center gap-2 group" href="/" aria-label="{{ site.name }}">
                         {% assign logo = 'images/demo/logo.svg' | asset_url %}
-                        <img src="{{ site.favicon_url | default: logo }}" class="w-auto h-10 rounded-2xl" alt="{{ site.name }}" />
-                        <span class="text-lg font-bold tracking-tight text-base-content">{{ site.name }}</span>
+                        <img src="{{ site.favicon_url | default: logo }}" class="w-auto h-10 shrink-0 rounded-2xl" alt="{{ site.name }}" />
+                        <span class="min-w-0 truncate text-lg font-bold tracking-tight text-base-content">{{ site.name }}</span>
                     </a>
                 {% endif %}
             </div>
 
-            <nav class="md:hidden">
+            <nav class="md:hidden shrink-0">
                 <div data-controller="dropdown" class="relative">
                     <button type="button" data-action="dropdown#toggle click@window->dropdown#hide" class="flex items-center p-2 rounded-full hover:bg-base-100">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">

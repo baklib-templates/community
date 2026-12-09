@@ -11,7 +11,8 @@
       <div class="text-sm font-medium text-base-content">{{ page.created_at | date: "%Y-%m-%d" }}</div>
       <div class="text-xs text-base-content/60">{{ page.created_at | date: "%H:%M" }} · {{ 'generic.original_post' | t }}</div>
     </div>
-    {% if page.comments.size > 0 %}
+    {% assign comments_size = page.comments | size %}
+    {% if comments_size > 0 %}
       {% assign last_reply = page.comments | first %}
       {% for c in page.comments %}
         {% assign last_reply = c %}
@@ -19,7 +20,7 @@
       <div class="relative">
         <div class="absolute -left-[9px] w-2 h-2 rounded-full bg-base-content/40 border-2 border-base-100"></div>
         <div class="text-sm font-medium text-base-content">{{ last_reply.created_at | date: "%Y-%m-%d" }}</div>
-        <div class="text-xs text-base-content/60">{{ page.comments.size }} {{ 'generic.comments' | t }}</div>
+        <div class="text-xs text-base-content/60">{{ comments_size }} {{ 'generic.comments' | t }}</div>
       </div>
     {% endif %}
   </div>

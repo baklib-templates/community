@@ -48,7 +48,8 @@
                   {% render 'page_icon', page: p, class: 'size-4 shrink-0 text-base-content/60' %}
                   <span>{{ p.link_text }}</span>
                 </a>
-                {% if p.settings.tags.size > 0 %}
+                {% assign p_tags_size = p.settings.tags | size %}
+                {% if p_tags_size > 0 %}
                   <div class="flex flex-wrap gap-1 mt-1">
                     {% for tag in p.settings.tags %}
                       {% render 'tag', tag: tag %}

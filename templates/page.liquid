@@ -200,8 +200,7 @@
                         <img class="mr-2 rounded-full" src="{{ page.author.avatar_url | replace: script_name, '' | default: default_avatar_url }}" width="20" height="20"
                           alt="" />
                         <div class="text-sm text-base-content/50">
-                          <a class="font-semibold text-base-content/80 hover:text-base-content"
-                            href="#0">{{ page.author.name }}</a> · <span>{{ page.created_at | date: "%Y-%m-%d %H:%M" }}</span> · <span>{{ page.comments | size }} {{ 'generic.comments' | t}}</span> · <span>{{ page.visits_count | default: 0 }} {{ 'generic.visit' | t }}</span>
+                          <span class="font-semibold text-base-content/80">{{ page.author.name }}</span> · <span>{{ page.created_at | date: "%Y-%m-%d %H:%M" }}</span> · <span>{{ page.comments | size }} {{ 'generic.comments' | t}}</span> · <span>{{ page.visits_count | default: 0 }} {{ 'generic.visit' | t }}</span>
                         </div>
                       </div>
                     </header>
@@ -211,7 +210,8 @@
                       {{ page.settings.content }}
                     </div>
                     <!--Tags-->
-                    {% if page.settings.tags.size > 0 or page.settings.collection or page.settings.feature %}
+                    {% assign page_tags_size = page.settings.tags | size %}
+                    {% if page_tags_size > 0 or page.settings.collection or page.settings.feature %}
                       <div class="flex flex-wrap items-center gap-2 pt-2 mt-2 text-xs shrink-0">
                           {% for tag in page.settings.tags %}
                             {% render 'tag', tag: tag %}

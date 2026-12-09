@@ -1,33 +1,33 @@
 site:
-  language: "en"
+  language: "zh-CN"
   time_zone: "Beijing"
   favicon: "images/thumbnail.png"
   settings:
     logo_url: "images/logo.png"
     default_avatar: "images/avatar.svg"
-    slogan: "A modern Q&A community connecting questions and answers"
+    slogan: "欢迎来到产品与开发者交流社区"
     is_allow_published: false
     is_allow_reply_published: true
     feedback_useful_type: "😊"
     feature_tags: |
-      Getting started
-      Tips & tricks
-      Best practices
-      Product updates
+      快速上手
+      配置技巧
+      最佳实践
+      版本动态
     collection_tags: |
-      How-to Q&A
-      Troubleshooting
-      Announcements
-      Events
+      技术问答
+      故障排查
+      经验分享
+      社区公告
     header_menu: |
-      Home[/
-      About[/s/about
-      Collections[/s/tags
-      Baklib[https://www.baklib.com
-    header_menu_html: "<a class='underline text-base-content/60 hover:no-underline hover:text-base-content' href='/'>Home</a>"
-    footer_menu_html: "<li><a class='underline text-base-content/60 hover:no-underline hover:text-base-content' href='/'>Home</a></li>"
+      首页[/
+      话题分类[/s/tags
+      最新动态[/s/feed
+      关于社区[/s/about
+    header_menu_html: "<a class='text-base-content/75 hover:text-base-content' href='/s/tags'>话题分类</a> <a class='text-base-content/75 hover:text-base-content' href='/s/about'>关于社区</a>"
+    footer_menu_html: "<a class='hover:text-base-content' href='/s/about'>关于社区</a> <a class='hover:text-base-content' href='/s/tags'>话题导航</a> <a class='hover:text-base-content' href='/s/terms'>社区公约</a>"
     head_html: ""
-    copyright_info: "Powered by Baklib Community"
+    copyright_info: "CloudPulse Community"
     lucide_icons: |
       activity
       alert-circle

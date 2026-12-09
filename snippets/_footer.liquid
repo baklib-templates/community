@@ -21,7 +21,7 @@
 
             <div class="text-center md:flex md:items-center md:justify-between gap-2 flex-wrap border-t border-base-300 pt-6">
                 <div class="text-sm text-base-content/50">
-                    &copy;{{ site.name }}. All rights reserved.
+                    &copy;{{ site.name }}. {{ 'generic.copyright' | t | default: '保留所有权利。' }}
                     {% if site.settings.copyright_info != blank %}
                       {% if site.settings.copyright_link_url != blank %}
                         <a href="{{ site.settings.copyright_link_url }}" target="_blank" rel="noopener" class="hover:text-base-content underline-offset-2 hover:underline">{{ site.settings.copyright_info }}</a>

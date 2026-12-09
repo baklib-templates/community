@@ -21,7 +21,8 @@
               {{ 'tags_hub.by_collection' | t }}
             </h2>
 
-            {% if collections.size > 0 %}
+            {% assign collections_size = collections | size %}
+            {% if collections_size > 0 %}
               <div class="space-y-6">
                 {% for c in collections %}
                   {% assign collection_name = c | strip %}
@@ -91,7 +92,8 @@
               {{ 'tags_hub.by_feature' | t }}
             </h2>
 
-            {% if features.size > 0 %}
+            {% assign features_size = features | size %}
+            {% if features_size > 0 %}
               <div class="space-y-6">
                 {% for f in features %}
                   {% assign feature_name = f | strip %}

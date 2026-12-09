@@ -27,14 +27,15 @@
                     {% endif %}
                 </h2>
                 <!-- Tags and Collection -->
-                {% if page.settings.tags.size > 0 or page.settings.collection %}
+                {% assign page_tags_size = page.settings.tags | size %}
+                {% if page_tags_size > 0 or page.settings.collection %}
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         {% if page.settings.collection %}
                             <span class="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-full bg-base-200 text-base-content/80 border border-base-300">
                                 {{ page.settings.collection }}
                             </span>
                         {% endif %}
-                        {% if page.settings.tags.size > 0 %}
+                        {% if page_tags_size > 0 %}
                             {% for tag in page.settings.tags %}
                                 {% render 'tag', tag: tag %}
                             {% endfor %}
@@ -45,11 +46,10 @@
                 <footer class="flex flex-wrap text-sm text-base-content/50">
                     <div
                         class="flex items-center after:block after:content-['·'] last:after:content-[''] after:text-sm after:text-base-content/40 after:px-2">
-                        <a class="font-medium text-base-content/70 hover:text-base-content flex items-center gap-1.5"
-                            href="#0">
+                        <span class="font-medium text-base-content/70 flex items-center gap-1.5">
                             <img class="w-4 h-4 rounded-full shrink-0" src="{{ page.author.avatar_url | replace: script_name, '' | default: default_avatar_url }}" width="16" height="16" alt="">
                             {{ page.author.name }}
-                        </a>
+                        </span>
                     </div>
                     <div
                         class="flex items-center after:block after:content-['·'] last:after:content-[''] after:text-sm after:text-base-content/40 after:px-2">

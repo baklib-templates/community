@@ -4,7 +4,7 @@
     "theme_name": "community",
     "theme_label": "t:theme_label",
     "theme_description": "t:theme_description",
-    "theme_version": "2.0.1",
+    "theme_version": "2.0.2",
     "theme_scope": "community",
     "theme_author": "Baklib",
     "miniprogram": "true",
@@ -337,7 +337,7 @@
         "label": "t:settings_schema.community.header_menu_label",
         "rows": 10,
         "info": "t:settings_schema.community.header_menu_info",
-        "default": "Home[/\nAbout[/s/about\nCollections[/s/tags\nBaklib[https://www.baklib.com"
+        "default": "首页[/\n话题分类[/s/tags\n最新动态[/s/feed\n关于社区[/s/about"
       },
       {
         "id": "header_menu_html",
@@ -345,8 +345,8 @@
         "label": "t:settings_schema.generic.settings.header_menu_html.label",
         "info": "t:settings_schema.generic.settings.header_menu_html.info",
         "rows": 10,
-        "default": "<a class='underline text-base-content/60 hover:no-underline hover:text-base-content' href='#0'>About</a>",
-        "placeholder": "<a class='underline text-base-content/60 hover:no-underline hover:text-base-content' href='#0'>About</a>"
+        "default": "<a class='text-base-content/75 hover:text-base-content' href='/s/tags'>话题分类</a> <a class='text-base-content/75 hover:text-base-content' href='/s/about'>关于社区</a>",
+        "placeholder": "<a class='text-base-content/75 hover:text-base-content' href='/s/tags'>话题分类</a> <a class='text-base-content/75 hover:text-base-content' href='/s/about'>关于社区</a>"
       },
       {
         "id": "footer_menu_html",
@@ -354,8 +354,8 @@
         "label": "t:settings_schema.generic.settings.footer_menu_html.label",
         "info": "t:settings_schema.generic.settings.footer_menu_html.info",
         "rows": 10,
-        "default": "<li><a class='underline text-base-content/60 hover:no-underline hover:text-base-content' href='#0'>About</a></li>",
-        "placeholder": "<li><a class='underline text-base-content/60 hover:no-underline hover:text-base-content' href='#0'>About</a></li>"
+        "default": "<a class='hover:text-base-content' href='/s/about'>关于社区</a> <a class='hover:text-base-content' href='/s/tags'>话题导航</a> <a class='hover:text-base-content' href='/s/terms'>社区公约</a>",
+        "placeholder": "<a class='hover:text-base-content' href='/s/about'>关于社区</a> <a class='hover:text-base-content' href='/s/tags'>话题导航</a> <a class='hover:text-base-content' href='/s/terms'>社区公约</a>"
       }
     ]
   },
