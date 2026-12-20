@@ -143,9 +143,18 @@
   "name": "t:settings_schema.community_templates.page_two_name",
   "description": "t:settings_schema.community_templates.page_two_description",
   "thumb_url": "images/theme/${lang}/page2.png",
-  "sub_page_templates": ["page"],
+  "sub_page_templates": [
+    "page"
+  ],
   "settings": [
-    { "id": "title", "type": "text", "placeholder": "", "label": "t:settings_schema.community_templates.post_title_label", "info": "t:settings_schema.community_templates.post_title_info" },
+    {
+      "id": "title",
+      "type": "text",
+      "placeholder": "",
+      "label": "t:settings_schema.community_templates.post_title_label",
+      "info": "t:settings_schema.community_templates.post_title_info",
+      "to_markdown": true
+    },
     {
       "id": "icon",
       "type": "select",
@@ -154,14 +163,20 @@
       "label": "t:settings_schema.community_templates.post_icon_label",
       "info": "t:settings_schema.community_templates.post_icon_info"
     },
-    { "id": "content", "type": "richtext", "label": "t:settings_schema.community_templates.post_content_label" },
+    {
+      "id": "content",
+      "type": "richtext",
+      "label": "t:settings_schema.community_templates.post_content_label",
+      "to_markdown": true
+    },
     {
       "id": "collection",
       "type": "select",
       "choices_from": "$site.collection_tags",
       "queryable": true,
       "label": "t:settings_schema.community_templates.post_collection_label",
-      "info": "t:settings_schema.community_templates.post_collection_info"
+      "info": "t:settings_schema.community_templates.post_collection_info",
+      "to_markdown": true
     },
     {
       "id": "feature",
@@ -171,13 +186,40 @@
       "label": "t:settings_schema.community_templates.post_feature_label",
       "info": "t:settings_schema.community_templates.post_feature_info"
     },
-    { "id": "tags", "type": "tag_picker", "multiple": true, "queryable": true, "label": "t:settings_schema.community_templates.post_tags_label" },
-    { "id": "is_recommend", "type": "checkbox", "queryable": true, "label": "t:settings_schema.community_templates.post_recommend_label", "info": "t:settings_schema.community_templates.post_recommend_info", "default": false },
-    { "id": "pinned", "type": "checkbox", "queryable": true, "label": "t:settings_schema.community_templates.post_pinned_label", "info": "t:settings_schema.community_templates.post_pinned_info", "default": false }
+    {
+      "id": "tags",
+      "type": "tag_picker",
+      "multiple": true,
+      "queryable": true,
+      "label": "t:settings_schema.community_templates.post_tags_label",
+      "to_markdown": true
+    },
+    {
+      "id": "is_recommend",
+      "type": "checkbox",
+      "queryable": true,
+      "label": "t:settings_schema.community_templates.post_recommend_label",
+      "info": "t:settings_schema.community_templates.post_recommend_info",
+      "default": false
+    },
+    {
+      "id": "pinned",
+      "type": "checkbox",
+      "queryable": true,
+      "label": "t:settings_schema.community_templates.post_pinned_label",
+      "info": "t:settings_schema.community_templates.post_pinned_info",
+      "default": false
+    }
   ],
   "user_creatable": true,
   "user_editable": true,
   "user_deletable": true,
-  "user_permitted_attributes": ["title", "content", "collection", "feature", "tags"]
+  "user_permitted_attributes": [
+    "title",
+    "content",
+    "collection",
+    "feature",
+    "tags"
+  ]
 }
 {% endschema %}

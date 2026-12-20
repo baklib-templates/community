@@ -3,3 +3,4 @@
 /data/
 .image-gen-prompts/
 .tmp/
+.DS_Store

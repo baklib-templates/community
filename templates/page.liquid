@@ -303,125 +303,137 @@
 </main>
 
 {% schema %}
-  {
-    "name": "t:settings_schema.community_templates.page_detail_name",
-    "description": "t:settings_schema.community_templates.page_detail_description",
-    "thumb_url": "images/theme/${lang}/page.png",
-    "sub_page_templates": ["page"],
-    "context_schema": {
-      "key": "community",
-      "label": "社区讨论",
-      "version": 1,
-      "content_types": [
-        {
-          "key": "post",
-          "label": "帖子",
-          "templates": [
-            "page"
-          ],
-          "fields": [
-            {
-              "key": "topics",
-              "label": "讨论主题",
-              "type": "tags",
-              "policy": "ai_auto"
-            },
-            {
-              "key": "summary",
-              "label": "帖子摘要",
-              "type": "textarea",
-              "policy": "ai_suggest"
-            },
-            {
-              "key": "question",
-              "label": "待解决的问题",
-              "type": "textarea",
-              "policy": "ai_suggest"
-            }
-          ],
-          "relations": [
-            {
-              "type": "related_to",
-              "label": "相关讨论",
-              "inverse": "related_to",
-              "cardinality": "many",
-              "policy": "suggest"
-            },
-            {
-              "type": "duplicates",
-              "label": "重复问题",
-              "inverse": "duplicates",
-              "cardinality": "many",
-              "policy": "review"
-            }
-          ]
-        }
-      ]
-    },
-    "settings": [
+{
+  "name": "t:settings_schema.community_templates.page_detail_name",
+  "description": "t:settings_schema.community_templates.page_detail_description",
+  "thumb_url": "images/theme/${lang}/page.png",
+  "sub_page_templates": [
+    "page"
+  ],
+  "context_schema": {
+    "key": "community",
+    "label": "社区讨论",
+    "version": 1,
+    "content_types": [
       {
-        "id": "title",
-        "type": "text",
-        "placeholder": "",
-        "label": "t:settings_schema.community_templates.post_title_label",
-        "info": "t:settings_schema.community_templates.post_title_info"
-      },
-      {
-        "id": "icon",
-        "type": "select",
-        "choices_from": "$site.lucide_icons",
-        "queryable": true,
-        "label": "t:settings_schema.community_templates.post_icon_label",
-        "info": "t:settings_schema.community_templates.post_icon_info"
-      },
-      {
-        "id": "content",
-        "type": "richtext",
-        "label": "t:settings_schema.community_templates.post_content_label"
-      },
-      {
-        "id": "collection",
-        "type": "select",
-        "choices_from": "$site.collection_tags",
-        "queryable": true,
-        "label": "t:settings_schema.community_templates.post_collection_label",
-        "info": "t:settings_schema.community_templates.post_collection_info"
-      },
-      {
-        "id": "feature",
-        "type": "select",
-        "choices_from": "$site.feature_tags",
-        "queryable": true,
-        "label": "t:settings_schema.community_templates.post_feature_label",
-        "info": "t:settings_schema.community_templates.post_feature_info"
-      },
-      {
-        "id": "tags",
-        "type": "tag_picker",
-        "multiple": true,
-        "queryable": true,
-        "label": "t:settings_schema.community_templates.post_tags_label"
-      },
-      {
-        "id": "is_recommend",
-        "type": "checkbox",
-        "queryable": true,
-        "label": "t:settings_schema.community_templates.post_recommend_label",
-        "info": "t:settings_schema.community_templates.post_recommend_info",
-        "default": false
-      },
-      {
-        "id": "pinned",
-        "type": "checkbox",
-        "queryable": true,
-        "label": "t:settings_schema.community_templates.post_pinned_label",
-        "info": "t:settings_schema.community_templates.post_pinned_info",
-        "default": false
+        "key": "post",
+        "label": "帖子",
+        "templates": [
+          "page"
+        ],
+        "fields": [
+          {
+            "key": "topics",
+            "label": "讨论主题",
+            "type": "tags",
+            "policy": "ai_auto"
+          },
+          {
+            "key": "summary",
+            "label": "帖子摘要",
+            "type": "textarea",
+            "policy": "ai_suggest"
+          },
+          {
+            "key": "question",
+            "label": "待解决的问题",
+            "type": "textarea",
+            "policy": "ai_suggest"
+          }
+        ],
+        "relations": [
+          {
+            "type": "related_to",
+            "label": "相关讨论",
+            "inverse": "related_to",
+            "cardinality": "many",
+            "policy": "suggest"
+          },
+          {
+            "type": "duplicates",
+            "label": "重复问题",
+            "inverse": "duplicates",
+            "cardinality": "many",
+            "policy": "review"
+          }
+        ]
       }
-    ],
-    "user_creatable": true,
-    "user_editable": true,
-    "user_deletable": true,
-    "user_permitted_attributes": ["title", "content", "collection", "feature", "tags"]
-  }
+    ]
+  },
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "placeholder": "",
+      "label": "t:settings_schema.community_templates.post_title_label",
+      "info": "t:settings_schema.community_templates.post_title_info",
+      "to_markdown": true
+    },
+    {
+      "id": "icon",
+      "type": "select",
+      "choices_from": "$site.lucide_icons",
+      "queryable": true,
+      "label": "t:settings_schema.community_templates.post_icon_label",
+      "info": "t:settings_schema.community_templates.post_icon_info"
+    },
+    {
+      "id": "content",
+      "type": "richtext",
+      "label": "t:settings_schema.community_templates.post_content_label",
+      "to_markdown": true
+    },
+    {
+      "id": "collection",
+      "type": "select",
+      "choices_from": "$site.collection_tags",
+      "queryable": true,
+      "label": "t:settings_schema.community_templates.post_collection_label",
+      "info": "t:settings_schema.community_templates.post_collection_info",
+      "to_markdown": true
+    },
+    {
+      "id": "feature",
+      "type": "select",
+      "choices_from": "$site.feature_tags",
+      "queryable": true,
+      "label": "t:settings_schema.community_templates.post_feature_label",
+      "info": "t:settings_schema.community_templates.post_feature_info"
+    },
+    {
+      "id": "tags",
+      "type": "tag_picker",
+      "multiple": true,
+      "queryable": true,
+      "label": "t:settings_schema.community_templates.post_tags_label",
+      "to_markdown": true
+    },
+    {
+      "id": "is_recommend",
+      "type": "checkbox",
+      "queryable": true,
+      "label": "t:settings_schema.community_templates.post_recommend_label",
+      "info": "t:settings_schema.community_templates.post_recommend_info",
+      "default": false
+    },
+    {
+      "id": "pinned",
+      "type": "checkbox",
+      "queryable": true,
+      "label": "t:settings_schema.community_templates.post_pinned_label",
+      "info": "t:settings_schema.community_templates.post_pinned_info",
+      "default": false
+    }
+  ],
+  "user_creatable": true,
+  "user_editable": true,
+  "user_deletable": true,
+  "user_permitted_attributes": [
+    "title",
+    "content",
+    "collection",
+    "feature",
+    "tags"
+  ]
+}
 {% endschema %}
