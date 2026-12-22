@@ -1,5 +1,5 @@
 site:
-  language: "zh-CN"
+  language: ""
   time_zone: "Beijing"
   favicon: "images/thumbnail.png"
   settings:
